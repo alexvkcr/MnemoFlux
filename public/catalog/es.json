@@ -315,8 +315,10 @@
     "word": "Hostigar",
     "bridge": "Hostia + garra",
     "meaning": "Acosar, perseguir o molestar insistentemente a alguien.",
-    "association": "Una hostia gigantesca adquiere unas garras enormes y persigue a un hombre sin descanso, arañándolo cada vez que intenta escapar.",
-    "category": "Vocabulario español"
+    "association": "Una hostia gigantesca con una cruz grabada desarrolla unas garras enormes y persigue a un hombre sin descanso, tirándole de la ropa una y otra vez por mucho que intente escapar.",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-hostigar.webp"
   },
   {
     "id": "es-idiosincrasia",
