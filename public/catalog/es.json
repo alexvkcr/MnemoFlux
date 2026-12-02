@@ -335,11 +335,12 @@
     "id": "es-ignoto",
     "language": "es",
     "word": "Ignoto",
-    "bridge": "Higo + moto",
+    "bridge": "Ignacio → Nacho + moto",
     "meaning": "Desconocido, no descubierto o no explorado.",
-    "association": "Visto desde arriba, como en Age of Empires, un higo gigantesco conduce una moto por un mapa. Se adentra en una zona desconocida, cubierta por una neblina negra, que va desapareciendo a medida que avanza y descubre el terreno.",
+    "association": "Visto desde arriba, como en Age of Empires, un nacho gigantesco conduce una moto por un mapa. Se adentra en una zona desconocida, cubierta por una neblina negra, que va desapareciendo a medida que avanza y descubre el terreno.",
     "category": "Vocabulario español",
-    "variants": []
+    "variants": [],
+    "image": "images/es-ignoto.webp"
   },
   {
     "id": "es-impasse",
