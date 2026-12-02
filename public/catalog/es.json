@@ -371,10 +371,12 @@
     "id": "es-imprecar",
     "language": "es",
     "word": "Imprecar",
-    "bridge": "Imprimir + cara",
-    "meaning": "Proferir maldiciones contra alguien o algo.",
-    "association": "Una impresora empieza a imprimir caras gigantes que cobran vida y lanzan terribles maldiciones contra todo el mundo.",
-    "category": "Vocabulario español"
+    "bridge": "Impresora + cara",
+    "meaning": "Proferir maldiciones expresando el deseo de que alguien sufra algún mal.",
+    "association": "Una impresora empieza a imprimir caras gigantes que, nada más salir del papel, cobran vida y gritan furiosamente a quienes tienen delante: «¡Ojalá te parta un rayo!», «¡Ojalá te caiga una maceta en la cabeza!».",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-imprecar.webp"
   },
   {
     "id": "es-in-illo-tempore",
