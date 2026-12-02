@@ -348,9 +348,13 @@
     "word": "Impasse",
     "bridge": "Sin pase",
     "meaning": "Situación de estancamiento o difícil solución; también, compás de espera.",
-    "association": "Cuando vas a cruzar una puerta, tu pase cobra vida y sale volando. La puerta se convierte en un gigantesco muro de hielo que te congela los pies. Empujas con todas tus fuerzas, pero no consigues avanzar ni un centímetro.",
+    "association": "Un compás gigantesco juega al fútbol en un estadio abarrotado. Con el balón entre sus patas y sus diez compañeros formando un círculo a su alrededor, gira desesperadamente sobre sí mismo, con los ojos desorbitados y sudando a mares, incapaz de decidir a quién pasarle el balón. Todos permanecen esperando, pero el compás sigue sin pase.",
     "category": "Vocabulario español",
-    "variants": []
+    "variants": [
+      "Impase",
+      "Impás"
+    ],
+    "image": "images/es-impasse.webp"
   },
   {
     "id": "es-impeler",
