@@ -382,10 +382,12 @@
     "id": "es-in-illo-tempore",
     "language": "es",
     "word": "In illo tempore",
-    "bridge": "Hilo + temporal",
+    "bridge": "En hilo + temporal",
     "meaning": "Expresión latina que significa «en aquel tiempo», generalmente referido a un pasado remoto.",
-    "association": "Un hilo larguísimo atraviesa un temporal, se engancha a un reloj y tira de sus agujas hacia atrás hasta llevarnos miles de años al pasado.",
-    "category": "Vocabulario español"
+    "association": "En medio de una ciudad futurista hay un enorme castillo completamente tejido en hilo rojo. Un temporal huracanado tira de un cabo suelto y lo desteje a toda velocidad hasta hacerlo desaparecer. En el solar que ocupaba aparecen mamuts y cazadores prehistóricos, como si ese lugar hubiera retrocedido miles de años, mientras la ciudad permanece intacta.",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-in-illo-tempore.webp"
   },
   {
     "id": "es-incolume",
