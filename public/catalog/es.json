@@ -417,8 +417,10 @@
     "word": "Innúmero",
     "bridge": "Un número",
     "meaning": "Incontable o tan abundante que no puede reducirse a un número determinado.",
-    "association": "De un número escrito en una pizarra empiezan a brotar infinitos números que se multiplican hasta cubrir todo el planeta.",
-    "category": "Vocabulario español"
+    "association": "Un número escrito con tiza en una pizarra comienza a moverse por su superficie y se divide en cientos de números. Un profesor intenta contarlos señalándolos con el dedo, pero cada número que toca se divide inmediatamente en cientos más. Los números se vuelven cada vez más pequeños y abarrotan toda la pizarra, mientras el profesor se desespera al comprobar que nunca podrá terminar de contarlos.",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-innumero.webp"
   },
   {
     "id": "es-inulto",
