@@ -395,9 +395,10 @@
     "word": "Incólume",
     "bridge": "En columna",
     "meaning": "Que permanece sin daño o lesión después de un peligro.",
-    "association": "Tras un terremoto devastador, todos los edificios se derrumban excepto una columna. Sobre ella, una persona sigue tumbada en una tumbona, tomando tranquilamente un daiquiri, sin derramar una gota y sin sufrir un rasguño.",
+    "association": "Un hombre descansa en una tumbona sobre una gigantesca columna. De repente, un terremoto devastador derriba todos los edificios y hace caer la columna con él encima. La tumbona queda completamente destrozada contra el suelo, pero el hombre se levanta tranquilamente de entre los escombros sin un solo rasguño.",
     "category": "Vocabulario español",
-    "variants": []
+    "variants": [],
+    "image": "images/es-incolume.webp"
   },
   {
     "id": "es-infausto",
