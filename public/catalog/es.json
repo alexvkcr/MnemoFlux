@@ -22,6 +22,17 @@
     "image": "images/es-clamide.webp"
   },
   {
+    "id": "es-colipoterra",
+    "language": "es",
+    "word": "Colipoterra",
+    "meaning": "Prostituta; voz antigua de germanía.",
+    "bridge": "Coliflor + pote + tierra",
+    "association": "Una prostituta planta los billetes que acaba de cobrar a un cliente en un pote lleno de tierra. De él brota una coliflor gigantesca cuyas hojas son billetes, creciendo tan violentamente que termina haciendo reventar el pote.",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-colipoterra.webp"
+  },
+  {
     "id": "es-fungible",
     "language": "es",
     "word": "Fungible",
