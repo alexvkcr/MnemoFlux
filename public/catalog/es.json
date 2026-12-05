@@ -465,5 +465,16 @@
     "category": "Vocabulario español",
     "variants": [],
     "image": "images/es-obsecuente.webp"
+  },
+  {
+    "id": "es-rabiza",
+    "language": "es",
+    "word": "Rabiza",
+    "meaning": "Ramera muy despreciable; voz de germanía.",
+    "bridge": "Rabia + rabino + zapato",
+    "association": "Un rabino le da dinero a una prostituta. Cuando él ya se aleja, ella intenta robarle también los zapatos. El rabino cae de bruces, se infla de rabia y sus piernas se alargan como las de Elastigirl. Con un pie descalzo la iza por los aires y con el otro le arranca los zapatos de un tirón, fulminándola con una mirada de absoluto desprecio.",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-rabiza.webp"
   }
 ]
