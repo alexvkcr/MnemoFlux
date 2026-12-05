@@ -426,11 +426,12 @@
     "id": "es-inulto",
     "language": "es",
     "word": "Inulto",
-    "bridge": "Insulto",
+    "bridge": "Insulto + Inculto",
     "meaning": "No vengado; también, no castigado o impune.",
-    "association": "Un encapuchado ata y amordaza al Zorro, lo insulta y destroza un escaparate. Mientras el encapuchado se marcha riendo, el Zorro se retuerce violentamente, forcejea con las cuerdas e intenta desatarse para abalanzarse sobre él y vengarse, pero no lo consigue.",
+    "association": "Un inculto entra en un juzgado leyendo un libro al revés, insulta al juez y le da una bofetada. El juez, enfurecido, levanta su mazo para condenarlo, pero cada vez que intenta golpear la mesa, el mazo cobra vida, gira violentamente y le golpea en su propia cabeza. El inculto se marcha entre carcajadas, mientras el juez continúa golpeándose desesperadamente.",
     "category": "Vocabulario español",
-    "variants": []
+    "variants": [],
+    "image": "images/es-inulto.webp"
   },
   {
     "id": "es-iza",
