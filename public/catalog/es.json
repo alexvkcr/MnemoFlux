@@ -1,5 +1,27 @@
 [
   {
+    "id": "es-abalear",
+    "word": "Abalear",
+    "meaning": "Limpiar el trigo, la cebada u otros cereales de granzones y paja gruesa mediante una escoba especial llamada abaleo. Voz desusada.",
+    "language": "es",
+    "bridge": "Haba + león",
+    "association": "Un león se traga un haba gigantesca que le desencaja la mandíbula. Inmediatamente, su cola se transforma en una escoba de ramas duras y espinosas. Comienza a barrer frenéticamente el trigo, separando la paja gruesa y los residuos del grano.",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-abalear.webp"
+  },
+  {
+    "id": "es-abaleo",
+    "word": "Abaleo",
+    "meaning": "Acción de abalear; escoba utilizada para ello; nombre común de varias plantas duras y espinosas empleadas para fabricar dichas escobas. Voz desusada.",
+    "language": "es",
+    "bridge": "Haba + león",
+    "association": "Un león se traga un haba gigantesca que le desencaja la mandíbula. Inmediatamente, su cola se transforma en una escoba de ramas duras y espinosas. Comienza a barrer frenéticamente el trigo, separando la paja gruesa y los residuos del grano.",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-abaleo.webp"
+  },
+  {
     "id": "es-alipori",
     "language": "es",
     "word": "Alipori",
