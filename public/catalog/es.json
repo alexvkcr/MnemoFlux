@@ -57,6 +57,28 @@
     "image": "images/es-abigarrar.webp"
   },
   {
+    "id": "es-abstrusidad",
+    "word": "Abstrusidad",
+    "meaning": "(Cualidad de) aquello que resulta difícil de comprender.",
+    "language": "es",
+    "bridge": "ABS + Avestruz",
+    "association": "Un avestruz culturista se unta aceite con una mano sobre sus enormes y marcados abdominales. Con la otra sostiene un grueso libro de Immanuel Kant titulado Fundamentación de la metafísica de las costumbres. Lleva gafas de lectura y lee con tanta concentración, intentando comprender el texto, que le sale abundante humo por ambas orejas.",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-abstrusidad.webp"
+  },
+  {
+    "id": "es-abstruso",
+    "word": "Abstruso",
+    "meaning": "(Cualidad de) aquello que resulta difícil de comprender.",
+    "language": "es",
+    "bridge": "ABS + Avestruz",
+    "association": "Un avestruz culturista se unta aceite con una mano sobre sus enormes y marcados abdominales. Con la otra sostiene un grueso libro de Immanuel Kant titulado Fundamentación de la metafísica de las costumbres. Lleva gafas de lectura y lee con tanta concentración, intentando comprender el texto, que le sale abundante humo por ambas orejas.",
+    "category": "Vocabulario español",
+    "variants": [],
+    "image": "images/es-abstruso.webp"
+  },
+  {
     "id": "es-alipori",
     "language": "es",
     "word": "Alipori",
