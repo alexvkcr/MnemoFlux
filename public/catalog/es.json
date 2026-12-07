@@ -1,49 +1,16 @@
 [
   {
-    "id": "es-abalear",
-    "word": "Abalear",
-    "meaning": "Limpiar el trigo, la cebada u otros cereales de granzones y paja gruesa mediante una escoba especial llamada abaleo. Voz desusada.",
-    "language": "es",
-    "bridge": "Haba + león",
-    "association": "Un león se traga un haba gigantesca que le desencaja la mandíbula. Inmediatamente, su cola se transforma en una escoba de ramas duras y espinosas. Comienza a barrer frenéticamente el trigo, separando la paja gruesa y los residuos del grano.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-abalear.webp"
-  },
-  {
     "id": "es-abaleo",
     "word": "Abaleo",
-    "meaning": "Acción de abalear; escoba utilizada para ello; nombre común de varias plantas duras y espinosas empleadas para fabricar dichas escobas. Voz desusada.",
+    "meaning": "(Acción de) limpiar el trigo, la cebada u otros cereales de granzones y paja gruesa mediante una escoba especial llamada abaleo. También, dicha escoba o las plantas duras y espinosas empleadas para fabricarla. Voz desusada.",
     "language": "es",
     "bridge": "Haba + león",
     "association": "Un león se traga un haba gigantesca que le desencaja la mandíbula. Inmediatamente, su cola se transforma en una escoba de ramas duras y espinosas. Comienza a barrer frenéticamente el trigo, separando la paja gruesa y los residuos del grano.",
     "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-abaleo.webp"
-  },
-  {
-    "id": "es-abigarrado",
-    "word": "Abigarrado",
-    "meaning": "(Acción, efecto o cualidad de) combinar colores de manera poco armoniosa o reunir elementos heterogéneos sin orden ni concierto.",
-    "language": "es",
-    "bridge": "Avión + garra",
-    "association": "Un avión pasa junto a un arcoíris y despliega unas enormes garras metálicas con las que arranca sus franjas de colores. Al sobrevolar una ciudad blanquecina, las garras estrujan y entremezclan los colores, esparciéndolos violentamente sobre los edificios. Los edificios de su trayectoria quedan pintados con manchas estridentes y completamente desordenadas, mientras el resto de la ciudad permanece blanco.",
-    "category": "Vocabulario español",
     "variants": [
-      "Bigarrado"
+      "Abalear"
     ],
-    "image": "images/es-abigarrado.webp"
-  },
-  {
-    "id": "es-abigarramiento",
-    "word": "Abigarramiento",
-    "meaning": "(Acción, efecto o cualidad de) combinar colores de manera poco armoniosa o reunir elementos heterogéneos sin orden ni concierto.",
-    "language": "es",
-    "bridge": "Avión + garra",
-    "association": "Un avión pasa junto a un arcoíris y despliega unas enormes garras metálicas con las que arranca sus franjas de colores. Al sobrevolar una ciudad blanquecina, las garras estrujan y entremezclan los colores, esparciéndolos violentamente sobre los edificios. Los edificios de su trayectoria quedan pintados con manchas estridentes y completamente desordenadas, mientras el resto de la ciudad permanece blanco.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-abigarramiento.webp"
+    "image": "images/es-abaleo.webp"
   },
   {
     "id": "es-abigarrar",
@@ -53,19 +20,12 @@
     "bridge": "Avión + garra",
     "association": "Un avión pasa junto a un arcoíris y despliega unas enormes garras metálicas con las que arranca sus franjas de colores. Al sobrevolar una ciudad blanquecina, las garras estrujan y entremezclan los colores, esparciéndolos violentamente sobre los edificios. Los edificios de su trayectoria quedan pintados con manchas estridentes y completamente desordenadas, mientras el resto de la ciudad permanece blanco.",
     "category": "Vocabulario español",
-    "variants": [],
+    "variants": [
+      "Bigarrado",
+      "Abigarrado",
+      "Abigarramiento"
+    ],
     "image": "images/es-abigarrar.webp"
-  },
-  {
-    "id": "es-abstrusidad",
-    "word": "Abstrusidad",
-    "meaning": "(Cualidad de) aquello que resulta difícil de comprender.",
-    "language": "es",
-    "bridge": "ABS + Avestruz",
-    "association": "Un avestruz culturista se unta aceite con una mano sobre sus enormes y marcados abdominales. Con la otra sostiene un grueso libro de Immanuel Kant titulado Fundamentación de la metafísica de las costumbres. Lleva gafas de lectura y lee con tanta concentración, intentando comprender el texto, que le sale abundante humo por ambas orejas.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-abstrusidad.webp"
   },
   {
     "id": "es-abstruso",
@@ -75,7 +35,9 @@
     "bridge": "ABS + Avestruz",
     "association": "Un avestruz culturista se unta aceite con una mano sobre sus enormes y marcados abdominales. Con la otra sostiene un grueso libro de Immanuel Kant titulado Fundamentación de la metafísica de las costumbres. Lleva gafas de lectura y lee con tanta concentración, intentando comprender el texto, que le sale abundante humo por ambas orejas.",
     "category": "Vocabulario español",
-    "variants": [],
+    "variants": [
+      "Abstrusidad"
+    ],
     "image": "images/es-abstruso.webp"
   },
   {
