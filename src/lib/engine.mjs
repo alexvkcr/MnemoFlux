@@ -15,6 +15,14 @@ export function isWrittenCorrect(answer, entry) {
   const key = normalizedAnswer(answer);
   return [entry.word, ...(entry.variants || [])].some(v => normalizedAnswer(v) === key);
 }
+export function entryWordLabel(entry) {
+  return [entry.word, ...(entry.variants || [])].join(' / ');
+}
+export function matchesEntrySearch(entry, query) {
+  const needle = normalizedAnswer(query);
+  return [entry.word, ...(entry.variants || []), entry.meaning, entry.bridge]
+    .some(value => normalizedAnswer(value || '').includes(needle));
+}
 export function distinctReviewDays(attempts) {
   return new Set(attempts.map(a => new Date(a.timestamp).toISOString().slice(0, 10))).size;
 }
