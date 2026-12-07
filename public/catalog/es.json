@@ -55,6 +55,19 @@
     "image": "images/es-abstruso.webp"
   },
   {
+    "id": "es-acerico",
+    "language": "es",
+    "word": "Acerico",
+    "variants": [
+      "Acerillo"
+    ],
+    "meaning": "Almohadilla en la que se clavan agujas o alfileres.",
+    "bridge": "Acero + Pico + Grillo",
+    "association": "Un grillo gigantesco golpea con un pico un enorme lingote de acero. De cada picotazo salen disparadas numerosas agujas y alfileres, que el grillo recoge y se va clavando en su propia espalda, utilizándola como alfiletero.",
+    "category": "Vocabulario español",
+    "image": "images/es-acerico.webp"
+  },
+  {
     "id": "es-alipori",
     "language": "es",
     "word": "Alipori",
