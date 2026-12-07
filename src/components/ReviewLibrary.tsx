@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from 'react';
 import {Heart,Search,X} from 'lucide-react';
-import {isAssistedDirection,nextDueAt,stateFor} from '../lib/engine';
+import {entryWordLabel,matchesEntrySearch,isAssistedDirection,nextDueAt,stateFor} from '../lib/engine';
 import type {Language,LocalState,RecallGrade,VocabEntry} from '../types';
 import {AssociationImage} from './AssociationImage';
 
@@ -23,7 +23,7 @@ export default function ReviewLibrary({entries,state,languages}:Props){
  const needle=query.trim().toLocaleLowerCase('es-ES');
  const visible=items.filter(({entry,status,dueAt})=>
   (filter==='all'||filter==='discovered'&&status!=='new'||filter==='due'&&dueAt!==null&&dueAt<=now||filter===status) &&
-  (!needle||(entry.word+' '+entry.meaning+' '+entry.bridge).toLocaleLowerCase('es-ES').includes(needle))
+  matchesEntrySearch(entry,needle)
  ).sort((a,b)=>a.entry.word.localeCompare(b.entry.word,'es'));
  const detail=items.find(x=>x.entry.id===selectedId);
  const attempts=detail?state.attempts.filter(a=>a.wordId===detail.entry.id).slice().sort((a,b)=>a.timestamp-b.timestamp):[];
@@ -63,8 +63,8 @@ export default function ReviewLibrary({entries,state,languages}:Props){
   </div>
   <p className="review-count">{visible.length} de {items.length} palabras</p>
   <div className="review-word-list">
-   {visible.map(({entry,status,dueAt})=><button key={entry.id} type="button" className="review-word-row" onClick={()=>setSelectedId(entry.id)} aria-label={'Ver ficha y estadísticas de '+entry.word}>
-    <span className="review-word-info"><span className="review-word-heading"><strong>{entry.word}</strong><span className={'pill '+status}>{labels[status]}</span>{dueAt!==null&&dueAt<=now&&<span className="review-due">Pendiente</span>}</span><span className="review-word-meaning">{entry.meaning}</span></span>
+   {visible.map(({entry,status,dueAt})=><button key={entry.id} type="button" className="review-word-row" onClick={()=>setSelectedId(entry.id)} aria-label={'Ver ficha y estadísticas de '+entryWordLabel(entry)}>
+    <span className="review-word-info"><span className="review-word-heading"><strong>{entryWordLabel(entry)}</strong><span className={'pill '+status}>{labels[status]}</span>{dueAt!==null&&dueAt<=now&&<span className="review-due">Pendiente</span>}</span><span className="review-word-meaning">{entry.meaning}</span></span>
     <span className="review-word-open" aria-hidden="true">›</span>
    </button>)}
    {!visible.length&&<div className="empty">No hay palabras que coincidan con estos filtros.</div>}
@@ -72,14 +72,13 @@ export default function ReviewLibrary({entries,state,languages}:Props){
   {detail&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setSelectedId(null)}}>
    <div className="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
     <header className="review-modal-header">
-     <div><span className="review-modal-eyebrow">FICHA DE VOCABULARIO · {detail.entry.language.toUpperCase()}</span><h2 id="review-modal-title">{detail.entry.word}</h2><span className={'pill '+detail.status}>{labels[detail.status]}</span>{state.favorites.includes(detail.entry.id)&&<span className="review-favorite"><Heart size={14} fill="currentColor"/> Favorita</span>}</div>
+     <div><span className="review-modal-eyebrow">FICHA DE VOCABULARIO · {detail.entry.language.toUpperCase()}</span><h2 id="review-modal-title">{entryWordLabel(detail.entry)}</h2><span className={'pill '+detail.status}>{labels[detail.status]}</span>{state.favorites.includes(detail.entry.id)&&<span className="review-favorite"><Heart size={14} fill="currentColor"/> Favorita</span>}</div>
      <button type="button" autoFocus className="icon-button" aria-label="Cerrar ficha" onClick={()=>setSelectedId(null)}><X size={20}/></button>
     </header>
     <div className="review-detail">
      <h3>Significado</h3><p>{detail.entry.meaning}</p>
      <h3>Imagen o palabra puente</h3><p>{detail.entry.bridge}</p>
      <h3>Asociación inverosímil</h3><p className="review-association">{detail.entry.association}</p><AssociationImage entry={detail.entry}/>
-     {!!detail.entry.variants?.length&&<><h3>Variantes admitidas</h3><p>{detail.entry.variants.join(', ')}</p></>}
      {!!detail.entry.category&&<p className="review-category">Categoría: {detail.entry.category}</p>}
     </div>
     <section className="review-progress">
