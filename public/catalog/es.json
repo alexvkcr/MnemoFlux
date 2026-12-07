@@ -28,6 +28,20 @@
     "image": "images/es-abigarrar.webp"
   },
   {
+    "id": "es-abondo",
+    "language": "es",
+    "word": "Abondo",
+    "variants": [
+      "Abundoso",
+      "Abundamiento"
+    ],
+    "meaning": "(Que existe) (en) gran cantidad.",
+    "bridge": "Abono + oso",
+    "association": "Un oso descubre una gigantesca montaña de abono y se acerca a ella. Comienza a embadurnarse el cuerpo con el fertilizante hasta sumergirse completamente en él. Cuando emerge, empiezan a brotar de su cuerpo cientos de osos que terminan abarrotando todo el bosque.",
+    "category": "Vocabulario español",
+    "image": "images/es-abondo.webp"
+  },
+  {
     "id": "es-abstruso",
     "word": "Abstruso",
     "meaning": "(Cualidad de) aquello que resulta difícil de comprender.",
