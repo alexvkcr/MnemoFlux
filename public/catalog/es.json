@@ -82,6 +82,19 @@
     "image": "images/es-acre.webp"
   },
   {
+    "id": "es-adminiculo",
+    "language": "es",
+    "word": "Adminículo",
+    "variants": [
+      "Adminicular"
+    ],
+    "meaning": "(Utilizar) elementos auxiliares para facilitar algo o aumentar su eficacia. También, objeto que se lleva para utilizar en caso de necesidad.",
+    "bridge": "Admin + Mini + Culo",
+    "association": "Un admin gordo con coleta está comiendo Cheetos delante de un monitor antiguo. Se levanta para montarse en el Mini descapotable que tiene junto a su silla, pero su culo es tan grande que no cabe. Saca un calzador gigante y lo usa para introducir su culo en el coche. Se gira y lo encaja como alerón. Arranca y sale volando.",
+    "category": "Vocabulario español",
+    "image": "images/es-adminiculo.webp"
+  },
+  {
     "id": "es-alipori",
     "language": "es",
     "word": "Alipori",
