@@ -58,6 +58,7 @@
 - El repaso `keys-to-word-meaning` muestra únicamente `bridge` al formular la pregunta; la palabra, el significado, la escena y su imagen se revelan después. Solo admite respuesta mental/verbal. Ambos modos muestran el puente original al revelar la respuesta.
 - Sus resultados completos, parciales o fallos se registran por separado y **no aumentan ni reducen el dominio**, no alteran intervalos y no falsean las estadísticas de repaso convencional.
 - En las direcciones tradicionales, mostrar la imagen solo al revelar la asociación; en Descubrir, mostrarla como parte de la escena.
+- Mostrar cada acepción en un recuadro; no anticipar su número en palabra → acepciones. Acepción → palabra muestra solo la acepción evaluada incluso tras revelar. El recuerdo parcial selecciona los IDs recordados; en modos asistidos también si se recordó la palabra. No contabilizar el parcial tradicional como acierto completo. Las segundas oportunidades tradicionales no inflan el dominio ni las estadísticas.
 
 ## 6. Verificación de cada cambio
 

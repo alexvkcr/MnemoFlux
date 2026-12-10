@@ -7,8 +7,8 @@ Entrenador de vocabulario con asociaciones inverosímiles, repasos activos y seg
 ## Funcionalidades
 
 - **Descubrir:** estudia nuevas palabras visualizando la definición, la palabra puente y la asociación. No cuenta como acierto de memoria.
-- **Repasar:** definición → palabra, palabra → definición y asociación → palabra/definición. También existe claves → palabra/definición, que muestra solo la palabra puente al preguntar y la película al revelar. La dirección basada en asociación muestra la asociación (e imagen, si existe) desde el principio y utiliza respuesta exclusivamente mental/verbal, calificada como completa, parcial o fallo. Los intentos de ambas modalidades quedan registrados, pero no afectan al dominio ni al vencimiento de los repasos tradicionales.
-- **Segundas oportunidades:** los fallos reaparecen al final de la sesión sin borrar el intento fallido ni inflar la progresión.
+- **Repasar:** acepción → palabra, palabra → acepciones y asociación → palabra/definición. También existe claves → palabra/definición, que muestra solo la palabra puente al preguntar y la película al revelar. La dirección basada en asociación muestra la asociación (e imagen, si existe) desde el principio y utiliza respuesta exclusivamente mental/verbal, calificada como completa, parcial o fallo. Los intentos de ambas modalidades quedan registrados, pero no afectan al dominio ni al vencimiento de los repasos tradicionales.
+- **Segundas oportunidades:** los fallos y recuerdos parciales tradicionales reaparecen durante la sesión sin borrar el intento fallido ni inflar la progresión.
 - **Estados:** Nueva, Aprendiendo, Consolidando y Dominada. Umbrales configurables en `src/config/learning.ts`.
 - **Órdenes:** aleatorio, alfabético, prioridad de falladas, solo pendientes y combinación de falladas y pendientes.
 - **Direcciones:** definición → palabra (predeterminada), palabra → definición y asociación → palabra/definición y claves → palabra/definición (ambas solo mental/verbal; no afectan al dominio).
@@ -88,3 +88,7 @@ Ajustes permite exportar la última copia anterior y la copia previa a la últim
 ### Modelo de acepciones y versiones
 
 La fase 2 introduce el lector de catálogos con acepciones, la exportación de catálogo versionada y el progreso lógico v2 compatible con copias v1. Desde la fase 3, el publicador admite ambos formatos de catálogo y ambos esquemas de issue. Solo convierte los catálogos afectados al publicar; no realiza divisiones semánticas automáticas. La migración del progreso es diferida y conserva una copia v1 y la última copia v2. Consulta [el diseño y la recuperación](docs/MEANINGS_MODEL.md). Cierra otras pestañas y exporta una copia externa antes de actualizar.
+
+### Interfaz de acepciones
+
+Cada significado se presenta en su propio recuadro. En el repaso directo se recuerdan todas las acepciones sin anticipar su número; en el inverso solo se muestra una. El recuerdo parcial permite seleccionar lo recordado, también en los modos asistidos, sin contar como acierto completo. La selección adaptativa y la política definitiva de dominio se introducirán en la fase 6. Consulta [el modelo y la transición](docs/MEANINGS_MODEL.md).

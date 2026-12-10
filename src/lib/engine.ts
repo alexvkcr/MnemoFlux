@@ -4,6 +4,7 @@ import * as engine from './engine.mjs';
 export const entryWordLabel = engine.entryWordLabel;
 export const matchesEntrySearch = engine.matchesEntrySearch;
 export const isAssistedDirection = engine.isAssistedDirection;
+export const isIncompleteGrade = engine.isIncompleteGrade;
 export const normalizedAnswer = engine.normalizedAnswer as (value: string) => string;
 export const isWrittenCorrect = engine.isWrittenCorrect as (answer: string, entry: VocabEntry) => boolean;
 export const stateFor = (id: string, discovered: Discovery[], attempts: Attempt[]) => engine.stateFor(id, discovered, attempts, LEARNING);

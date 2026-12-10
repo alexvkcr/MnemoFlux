@@ -1,13 +1,14 @@
 import {useEffect,useMemo,useState} from 'react';
 import {Heart,Search,X} from 'lucide-react';
-import {entryWordLabel,matchesEntrySearch,isAssistedDirection,nextDueAt,stateFor} from '../lib/engine';
+import {entryWordLabel,matchesEntrySearch,isAssistedDirection,isIncompleteGrade,nextDueAt,stateFor} from '../lib/engine';
 import type {Language,LocalState,RecallGrade,VocabEntry} from '../types';
 import {AssociationImage} from './AssociationImage';
+import {MeaningBoxes} from './MeaningBoxes';
 
 type Filter='all'|'new'|'discovered'|'due'|'learning'|'consolidating'|'mastered';
 type Item={entry:VocabEntry;status:string;dueAt:number|null};
 const labels:Record<string,string>={new:'Nueva',learning:'Aprendiendo',consolidating:'Consolidando',mastered:'Dominada'};
-const grades:Record<RecallGrade,string>={immediate:'Inmediatamente',association:'Mediante asociación',hint:'Con pista',miss:'Fallada'};
+const grades:Record<RecallGrade,string>={immediate:'Inmediatamente',association:'Mediante asociación',hint:'Con pista',partial:'Recuerdo parcial',miss:'Fallada'};
 const formatDate=(ts:number)=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'}).format(ts);
 type Props={entries:VocabEntry[];state:LocalState;languages:Language[]};
 
@@ -30,7 +31,7 @@ export default function ReviewLibrary({entries,state,languages}:Props){
  const reviews=attempts.filter(a=>!a.repeatInSession && !isAssistedDirection(a.direction));
  const assisted=attempts.filter(a=>!a.repeatInSession && a.direction==='association-to-word-meaning');
  const keys=attempts.filter(a=>!a.repeatInSession && a.direction==='keys-to-word-meaning');
- const correct=reviews.filter(a=>a.grade!=='miss').length;
+ const correct=reviews.filter(a=>!isIncompleteGrade(a.grade)).length;
  const misses=reviews.filter(a=>a.grade==='miss').length;
  const discoveredAt=state.discoveries.find(d=>d.wordId===selectedId)?.timestamp;
  const lastReview=reviews.at(-1);
@@ -64,7 +65,7 @@ export default function ReviewLibrary({entries,state,languages}:Props){
   <p className="review-count">{visible.length} de {items.length} palabras</p>
   <div className="review-word-list">
    {visible.map(({entry,status,dueAt})=><button key={entry.id} type="button" className="review-word-row" onClick={()=>setSelectedId(entry.id)} aria-label={'Ver ficha y estadísticas de '+entryWordLabel(entry)}>
-    <span className="review-word-info"><span className="review-word-heading"><strong>{entryWordLabel(entry)}</strong><span className={'pill '+status}>{labels[status]}</span>{dueAt!==null&&dueAt<=now&&<span className="review-due">Pendiente</span>}</span><span className="review-word-meaning">{entry.meaning}</span></span>
+    <span className="review-word-info"><span className="review-word-heading"><strong>{entryWordLabel(entry)}</strong><span className={'pill '+status}>{labels[status]}</span>{dueAt!==null&&dueAt<=now&&<span className="review-due">Pendiente</span>}</span><MeaningBoxes meanings={entry.meanings} compact/></span>
     <span className="review-word-open" aria-hidden="true">›</span>
    </button>)}
    {!visible.length&&<div className="empty">No hay palabras que coincidan con estos filtros.</div>}
@@ -76,7 +77,7 @@ export default function ReviewLibrary({entries,state,languages}:Props){
      <button type="button" autoFocus className="icon-button" aria-label="Cerrar ficha" onClick={()=>setSelectedId(null)}><X size={20}/></button>
     </header>
     <div className="review-detail">
-     <h3>Significado</h3><p>{detail.entry.meaning}</p>
+     <h3>Acepciones</h3><MeaningBoxes meanings={detail.entry.meanings}/>
      <h3>Imagen o palabra puente</h3><p>{detail.entry.bridge}</p>
      <h3>Asociación inverosímil</h3><p className="review-association">{detail.entry.association}</p><AssociationImage entry={detail.entry}/>
      {!!detail.entry.category&&<p className="review-category">Categoría: {detail.entry.category}</p>}
@@ -86,7 +87,7 @@ export default function ReviewLibrary({entries,state,languages}:Props){
      <div className="review-numbers">
       <div><strong>{reviews.length}</strong><span>Repasos</span></div>
       <div><strong>{correct}</strong><span>Aciertos</span></div>
-      <div><strong>{misses}</strong><span>Fallos</span></div>
+      <div><strong>{misses}</strong><span>Fallos</span></div><div><strong>{reviews.filter(a=>a.grade==='partial').length}</strong><span>Parciales</span></div>
       <div><strong>{attempts.filter(a=>a.repeatInSession && !isAssistedDirection(a.direction)).length}</strong><span>Segundas oportunidades</span></div><div><strong>{assisted.length}</strong><span>Asociación visible</span></div><div><strong>{keys.length}</strong><span>Solo claves</span></div>
      </div>
      <div className="review-meta">
@@ -94,7 +95,7 @@ export default function ReviewLibrary({entries,state,languages}:Props){
       <span>Último repaso</span><strong>{lastReview?formatDate(lastReview.timestamp)+' · '+grades[lastReview.grade]:'Sin repasos'}</strong>
       <span>Próximo repaso</span><strong>{detail.dueAt===null?'No programado':detail.dueAt<=now?'Pendiente':formatDate(detail.dueAt)}</strong>
      </div>
-     {!!attempts.length&&<div className="review-history"><h3>Últimos intentos</h3>{attempts.slice(-5).reverse().map(a=><div key={a.id} className="review-history-row"><span>{formatDate(a.timestamp)}{a.direction==='keys-to-word-meaning'?' · solo claves':a.direction==='association-to-word-meaning'?' · asociación visible':''}{a.repeatInSession?' · segunda oportunidad':''}</span><span className={'pill '+a.grade}>{isAssistedDirection(a.direction)?({immediate:'Completo',association:'Parcial',hint:'Con pista',miss:'Fallo'} as Record<RecallGrade,string>)[a.grade]:grades[a.grade]}</span></div>)}</div>}
+     {!!attempts.length&&<div className="review-history"><h3>Últimos intentos</h3>{attempts.slice(-5).reverse().map(a=><div key={a.id} className="review-history-row"><span>{formatDate(a.timestamp)}{a.direction==='keys-to-word-meaning'?' · solo claves':a.direction==='association-to-word-meaning'?' · asociación visible':''}{a.repeatInSession?' · segunda oportunidad':''}</span><span className={'pill '+a.grade}>{isAssistedDirection(a.direction)?({immediate:'Completo',association:'Parcial',hint:'Con pista',partial:'Parcial',miss:'Fallo'} as Record<RecallGrade,string>)[a.grade]:grades[a.grade]}</span></div>)}</div>}
     </section>
    </div>
   </div>}

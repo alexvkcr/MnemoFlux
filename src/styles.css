@@ -72,3 +72,22 @@
 .association-figure a{display:block;border-radius:14px;overflow:hidden;border:1px solid #4a4966;background:#10101b}
 .association-figure img{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain}
 .association-figure a:focus-visible{outline:2px solid #b5a1ff;outline-offset:3px}
+
+/* Individual meanings, including inside the existing clickable review rows. */
+.meaning-boxes{display:grid;gap:8px;margin:9px 0 16px;min-width:0;text-align:left}
+.meaning-box{display:block;border:1px solid #494762;border-radius:10px;padding:12px 14px;background:#1a1b2c;color:#eeeefa;font-size:15px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.meaning-boxes.compact{gap:5px;margin:6px 0 10px}
+.meaning-boxes.compact .meaning-box{font-size:12px;padding:7px 10px;border-radius:7px;color:#cccddd}
+.prompt-meaning .meaning-boxes{margin:0;text-align:center}
+.prompt-meaning .meaning-box{font:inherit;padding:15px}
+.answer-box .meaning-boxes{margin-bottom:12px}
+.grade.partial:not(:disabled){border-color:#ad763d;color:#ffd3a0}
+.pill.partial{background:#47321f;color:#ffd3a0;border-color:#805a32}
+.partial-recall{min-width:0;border:1px solid #494762;border-radius:12px;padding:15px;margin:0;background:#171828}
+.partial-recall legend{font-weight:700;color:#f1eafa;padding:0 6px}
+.partial-recall>p{font-size:13px;color:#c3c2d5;margin:0 0 12px}
+.meaning-choice{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid #494762;background:#202237;border-radius:9px;margin:0 0 8px;cursor:pointer;line-height:1.5;overflow-wrap:anywhere}
+.meaning-choice:has(input:checked){border-color:#a996fb;background:#30264e}
+.meaning-choice input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:#a996fb}
+.partial-recall .card-actions{margin-top:14px;flex-wrap:wrap}
+@media(max-width:600px){.meaning-box{padding:10px 11px;font-size:14px}.partial-recall{padding:12px}.meaning-choice{padding:10px}.partial-recall .card-actions>*{flex:1 1 130px;white-space:normal}}

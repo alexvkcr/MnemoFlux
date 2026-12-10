@@ -8,6 +8,8 @@ export const DEFAULT_POLICY = {
 export function isAssistedDirection(direction) {
   return direction === 'association-to-word-meaning' || direction === 'keys-to-word-meaning';
 }
+// Transitional safety: partial recall is incomplete, never a successful review.
+export function isIncompleteGrade(grade) { return grade === 'miss' || grade === 'partial'; }
 export function normalizedAnswer(value) {
   return value.normalize('NFC').trim().replace(/\s+/gu, ' ').toLocaleLowerCase('es-ES');
 }
@@ -29,10 +31,10 @@ export function distinctReviewDays(attempts) {
 export function stateFor(wordId, discoveries, allAttempts, policy = DEFAULT_POLICY) {
   if (!discoveries.some(d => d.wordId === wordId)) return 'new';
   const attempts = allAttempts.filter(a => a.wordId === wordId && !a.repeatInSession && !isAssistedDirection(a.direction)).sort((a,b) => a.timestamp-b.timestamp);
-  const success = attempts.filter(a => a.grade !== 'miss');
+  const success = attempts.filter(a => !isIncompleteGrade(a.grade));
   if (!attempts.length) return 'learning';
   let failures = 0;
-  for (let i=attempts.length-1; i>=0 && attempts[i].grade==='miss'; i--) failures++;
+  for (let i=attempts.length-1; i>=0 && isIncompleteGrade(attempts[i].grade); i--) failures++;
   if (failures >= policy.failure.consecutiveMissesToLearning) return 'learning';
   const immediateCount = policy.mastery.lastImmediateCount;
   const tailImmediate = attempts.slice(-immediateCount).length === immediateCount && attempts.slice(-immediateCount).every(a => a.grade==='immediate');
@@ -41,13 +43,13 @@ export function stateFor(wordId, discoveries, allAttempts, policy = DEFAULT_POLI
   if (qualifiesMastery && failures === 0) return 'mastered';
   const wasMastered = attempts.slice(0,-1).some((_, index) => {
     const prefix = attempts.slice(0,index+1);
-    const good = prefix.filter(a=>a.grade !== 'miss');
+    const good = prefix.filter(a=>!isIncompleteGrade(a.grade));
     return good.length >= policy.mastery.minSuccessfulReviews &&
       (prefix.at(-1).timestamp-prefix[0].timestamp)/DAY >= policy.mastery.minElapsedDays &&
       prefix.slice(-immediateCount).length === immediateCount &&
       prefix.slice(-immediateCount).every(a=>a.grade==='immediate');
   });
-  if (wasMastered && attempts.at(-1).grade==='miss') return 'consolidating';
+  if (wasMastered && isIncompleteGrade(attempts.at(-1).grade)) return 'consolidating';
   if (success.length >= policy.consolidation.minSuccessfulReviews && distinctReviewDays(success) >= policy.consolidation.minDistinctDays) return 'consolidating';
   return 'learning';
 }
@@ -76,7 +78,7 @@ export function orderEntries(entries, mode, attempts, discoveries, now=Date.now(
   const lastGrade=id=>[...attempts].reverse().find(a=>a.wordId===id && !a.repeatInSession && !isAssistedDirection(a.direction))?.grade;
   const due=id=>{const date=nextDueAt(id,discoveries,attempts);return date!==null && date<=now;};
   const score=e=>{
-    const failed=lastGrade(e.id)==='miss';const pending=due(e.id);
+    const failed=isIncompleteGrade(lastGrade(e.id));const pending=due(e.id);
     if(mode==='failed') return failed?0:1;
     if(mode==='due') return pending?0:1;
     return failed&&pending?0:failed?1:pending?2:3;

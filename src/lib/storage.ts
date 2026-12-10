@@ -26,7 +26,7 @@ export function validatedState(source:unknown):LocalState {
   const s=source as Omit<Partial<LocalState>,'version'>&{version?:unknown};
   if((s.version!==1&&s.version!==PROGRESS_VERSION)||!Array.isArray(s.discoveries)||!Array.isArray(s.attempts)||!Array.isArray(s.favorites))throw new Error('Formato o versión de progreso no compatible.');
   if(!s.discoveries.every(x=>x&&typeof x.wordId==='string'&&Number.isFinite(x.timestamp)&&typeof x.language==='string')||
-     !s.attempts.every(x=>x&&typeof x.wordId==='string'&&Number.isFinite(x.timestamp)&&['immediate','association','hint','miss'].includes(x.grade)&&(x.meaningRecall===undefined||validMeaningRecall(x.meaningRecall)))||
+     !s.attempts.every(x=>x&&typeof x.wordId==='string'&&Number.isFinite(x.timestamp)&&['immediate','association','hint','partial','miss'].includes(x.grade)&&(x.meaningRecall===undefined||validMeaningRecall(x.meaningRecall)))||
      !s.favorites.every(x=>typeof x==='string'))throw new Error('El progreso contiene registros no válidos. No se ha modificado.');
   return {...source,version:PROGRESS_VERSION} as LocalState;
 }
