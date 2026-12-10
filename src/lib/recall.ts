@@ -3,8 +3,8 @@ import type { Direction, Meaning, MeaningRecall, RecallGrade } from '../types';
 export type PartialSelection={recalledIds:string[];wordRecalled?:boolean};
 const assisted=(direction:Direction)=>direction==='association-to-word-meaning'||direction==='keys-to-word-meaning';
 
-/** Phase 4: choose once per word/session, so revealing or retrying never changes the prompt.
- * Phase 6 will replace this uniform choice with adaptive scheduling. */
+/** Uniform selection helper for tests and non-adaptive callers.
+ * Traditional sessions use chooseMeaningForReview in the learning engine. */
 export function chooseMeaningId(meanings:readonly Meaning[],random=Math.random):string{
  if(!meanings.length)throw Error('La ficha no tiene acepciones.');
  return meanings[Math.min(meanings.length-1,Math.max(0,Math.floor(random()*meanings.length)))].id;

@@ -43,6 +43,8 @@ export interface Attempt {
   repeatInSession?: boolean;
   /** Absent in legacy attempts; do not infer historical sense coverage. */
   meaningRecall?: MeaningRecall;
+  /** Full catalog identity at the time of review, not evidence of recall. */
+  catalogMeanings?: MeaningReference[];
 }
 export interface Discovery {
   wordId: string;

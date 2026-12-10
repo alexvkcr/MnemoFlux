@@ -69,3 +69,8 @@
 5. Revisar los cambios de seguridad antes de permitir publicaciones desde issues externas.
 6. Verificar GitHub Actions y el despliegue efectivo de Pages tras la integración.
 7. No declarar completada una prueba de adjunto real si solo se ha verificado el código o la documentación.
+
+## 7. Dominio adaptativo por acepciones
+
+- Mantener los umbrales temporales y de calidad configurados. Una ficha múltiple nueva o que deba recuperar el dominio exige una evocación inmediata conjunta de todas las acepciones vigentes, además de esos umbrales. Un único parcial o fallo no retira el dominio; dos consecutivos sí. Los modos asistidos y las segundas oportunidades no afectan al dominio, vencimientos ni prioridad adaptativa.
+- Distinguir las divisiones puras de definiciones históricas de las ampliaciones reales. Conservar el dominio anterior en la transición de divisiones puras, sin inventar evidencia individual. Ampliaciones o revisiones de acepción requieren repaso conjunto; conservar todos los intentos y no renombrar IDs. No retrasar el repaso conjunto pendiente con aciertos inversos.

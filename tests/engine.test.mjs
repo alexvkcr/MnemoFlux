@@ -16,7 +16,7 @@ test('promoción y retroceso por fallo',()=>{
  const discoveries=[{wordId:'x',timestamp:0}];
  const attempts=[0,2,5,8].map((day,i)=>({wordId:'x',grade:i<2?'association':'immediate',timestamp:day*DAY}));
  assert.equal(stateFor('x',discoveries,attempts),'mastered');
- assert.equal(stateFor('x',discoveries,[...attempts,{wordId:'x',grade:'miss',timestamp:9*DAY}]),'consolidating');
+ assert.equal(stateFor('x',discoveries,[...attempts,{wordId:'x',grade:'miss',timestamp:9*DAY}]),'mastered');
  assert.equal(stateFor('x',discoveries,[...attempts,{wordId:'x',grade:'miss',timestamp:9*DAY},{wordId:'x',grade:'miss',timestamp:10*DAY}]),'learning');
 });
 test('repeticiones en sesión no promocionan estado ni vencimiento',()=>{

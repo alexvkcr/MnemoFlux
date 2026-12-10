@@ -17,8 +17,8 @@ export default function ReviewLibrary({entries,state,languages}:Props){
  const [query,setQuery]=useState('');
  const [selectedId,setSelectedId]=useState<string|null>(null);
  const items=useMemo<Item[]>(()=>entries.filter(e=>languages.includes(e.language)).map(entry=>({
-  entry,status:stateFor(entry.id,state.discoveries,state.attempts),
-  dueAt:nextDueAt(entry.id,state.discoveries,state.attempts)
+  entry,status:stateFor(entry,state.discoveries,state.attempts),
+  dueAt:nextDueAt(entry,state.discoveries,state.attempts)
  })),[entries,state,languages]);
  const now=Date.now();
  const needle=query.trim().toLocaleLowerCase('es-ES');

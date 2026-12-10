@@ -1,4 +1,4 @@
-import type { LocalState, MeaningRecall } from '../types';
+import type { LocalState, MeaningRecall, MeaningReference } from '../types';
 
 const DB_NAME='mnemoflux';
 const STORE='progress';
@@ -12,6 +12,10 @@ const EMPTY:LocalState={version:PROGRESS_VERSION,discoveries:[],attempts:[],favo
 let dbPromise:Promise<IDBDatabase>|null=null;
 export const emptyState=()=>structuredClone(EMPTY);
 
+function validMeaningReferences(value:unknown):value is MeaningReference[]{
+  if(!Array.isArray(value)||!value.length||!value.every(m=>m&&typeof m.id==='string'&&m.id.trim()&&Number.isSafeInteger(m.revision)&&m.revision>=1))return false;
+  return new Set(value.map(m=>m.id)).size===value.length;
+}
 function validMeaningRecall(value:unknown):value is MeaningRecall{
   if(!value||typeof value!=='object')return false;
   const r=value as Partial<MeaningRecall>;
@@ -26,7 +30,7 @@ export function validatedState(source:unknown):LocalState {
   const s=source as Omit<Partial<LocalState>,'version'>&{version?:unknown};
   if((s.version!==1&&s.version!==PROGRESS_VERSION)||!Array.isArray(s.discoveries)||!Array.isArray(s.attempts)||!Array.isArray(s.favorites))throw new Error('Formato o versión de progreso no compatible.');
   if(!s.discoveries.every(x=>x&&typeof x.wordId==='string'&&Number.isFinite(x.timestamp)&&typeof x.language==='string')||
-     !s.attempts.every(x=>x&&typeof x.wordId==='string'&&Number.isFinite(x.timestamp)&&['immediate','association','hint','partial','miss'].includes(x.grade)&&(x.meaningRecall===undefined||validMeaningRecall(x.meaningRecall)))||
+     !s.attempts.every(x=>x&&typeof x.wordId==='string'&&Number.isFinite(x.timestamp)&&['immediate','association','hint','partial','miss'].includes(x.grade)&&(x.meaningRecall===undefined||validMeaningRecall(x.meaningRecall))&&(x.catalogMeanings===undefined||validMeaningReferences(x.catalogMeanings)&&(!x.meaningRecall||x.meaningRecall.tested.every(m=>x.catalogMeanings!.some(k=>k.id===m.id&&k.revision===m.revision)))))||
      !s.favorites.every(x=>typeof x==='string'))throw new Error('El progreso contiene registros no válidos. No se ha modificado.');
   return {...source,version:PROGRESS_VERSION} as LocalState;
 }
