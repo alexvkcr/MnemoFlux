@@ -95,6 +95,20 @@
     "image": "images/es-adminiculo.webp"
   },
   {
+    "id": "es-adocenar",
+    "language": "es",
+    "word": "Adocenar",
+    "variants": [
+      "Adocenado",
+      "Adocenamiento"
+    ],
+    "meaning": "(Acción y efecto de) (volver) vulgar, mediocre o de escaso mérito. También, incluir a alguien entre personas de calidad inferior.",
+    "bridge": "Dado + Cenador/Senador",
+    "association": "Un senador entra en un cenador y se encuentra con un dado gigante flotando sobre un grupo de gente vulgar que lo observa. El dado cae, rueda hasta el senador y, al golpearlo, lo convierte en uno más del grupo.",
+    "category": "Vocabulario español",
+    "image": "images/es-adocenar.webp"
+  },
+  {
     "id": "es-alipori",
     "language": "es",
     "word": "Alipori",
