@@ -6,7 +6,7 @@ La propuesta puede consistir **solo en texto, solo en una imagen de una ficha ya
 
 1. Entra en [Crear issue de MnemoFlux](https://github.com/alexvkcr/MnemoFlux/issues/new) (hace falta iniciar sesión en GitHub).
 2. Usa un título que **empiece por `catalog:`**; por ejemplo, `catalog: mejorar la asociación de Gabán`.
-3. Pega uno de los bloques JSON siguientes en el cuerpo de la issue, **entre tres acentos graves y la indicación `json`**. Mantén `"schema": 1`.
+3. Pega uno de los bloques JSON siguientes en el cuerpo de la issue, **entre tres acentos graves y la indicación `json`**. Utiliza `"schema": 2` para propuestas nuevas. Las issues anteriores con `"schema": 1` siguen siendo compatibles con las limitaciones indicadas al final.
 4. Si deseas proponer una imagen, **adjúntala en el cuerpo de la issue, fuera del bloque JSON**. GitHub genera el enlace al adjunto.
 5. Cambia el texto entre `![...]` para que sea exactamente el ID de la palabra. Solo se acepta **una imagen por palabra**.
 6. Publica la issue. Si eres colaborador externo, **no se publica en la web hasta que el propietario la apruebe**.
@@ -15,14 +15,14 @@ La propuesta puede consistir **solo en texto, solo en una imagen de una ficha ya
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "changes": [
     {
       "id": "es-ejemplo",
       "language": "es",
       "operation": "upsert",
       "word": "Ejemplo",
-      "meaning": "Texto que explica un concepto.",
+      "meanings": ["Texto que explica un concepto.", "Hecho que sirve de modelo."],
       "bridge": "Eje + templo",
       "association": "Un eje gigantesco hace girar un templo entero.",
       "category": "Vocabulario español"
@@ -31,7 +31,7 @@ La propuesta puede consistir **solo en texto, solo en una imagen de una ficha ya
 }
 ```
 
-La imagen se puede incorporar después. **No es obligatoria** para crear una ficha.
+La imagen se puede incorporar después. **No es obligatoria** para crear una ficha. `meanings` acepta de 1 a N textos; el publicador asigna los identificadores y la revisión inicial automáticamente. Se utiliza únicamente al crear una ficha. No hace falta separar sinónimos de un mismo significado.
 
 ### Ejemplo B: añadir una palabra CON imagen
 
@@ -49,7 +49,7 @@ Si la escena contiene dos o más situaciones, **compónlas dentro de una única 
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "changes": [
     {
       "id": "es-gaban",
@@ -67,7 +67,7 @@ Los campos omitidos, incluida la imagen, **se conservan**.
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "changes": [
     {
       "id": "es-gaban",
@@ -85,7 +85,7 @@ Adjunta **una** imagen fuera del JSON y asegúrate de que su Markdown empieza po
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "changes": [
     {
       "id": "es-gaban",
@@ -103,7 +103,7 @@ No adjuntes archivos en esta solicitud.
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "changes": [
     {
       "id": "es-ejemplo",
@@ -114,7 +114,7 @@ No adjuntes archivos en esta solicitud.
 }
 ```
 
-La eliminación también retira la imagen que tenga asociada. Para las actualizaciones de texto se admite `upsert` (creación o actualización completa) o `patch` (solo campos indicados). Para las entradas nuevas, son obligatorios `word`, `meaning`, `bridge` y `association`, además de ID e idioma.
+La eliminación también retira la imagen que tenga asociada. Para las actualizaciones de texto se admite `upsert` (creación o actualización completa) o `patch` (solo campos indicados). Para las entradas nuevas, son obligatorios `word`, `meanings`, `bridge` y `association`, además de ID e idioma. El `id` no se cambia ni se reutiliza tras eliminar una ficha mediante issue.
 
 ## Quién decide qué se publica
 
@@ -148,3 +148,80 @@ Cuando un agente conectado a GitHub no puede adjuntar archivos binarios a una is
 - Nunca usar `imageBlobSha` para propuestas creadas por terceros; la Action lo rechazará.
 - El SHA del blob **no** se guarda en el catálogo final.
 - Una prueba usando un blob de Git **verifica el procesamiento mediante una issue**, pero **no** verifica la subida de un adjunto nativo a GitHub Issues.
+
+## Schema 2: edición integral de una ficha
+
+El `id` identifica la ficha de forma permanente; `language` indica el catálogo donde está actualmente. Para cambiar de idioma, utiliza `newLanguage` y conserva el ID original (aunque su prefijo sea distinto). El traslado de los dos catálogos se publica en un solo commit y conserva imagen, acepciones y asociaciones salvo los cambios explícitos.
+
+Todos los campos de contenido son editables: `word`, `variants` (array; `[]` elimina las variantes), `bridge`, `association`, `category` (cadena; `""` la vacía), `newLanguage`, `image` y las acepciones. Las variantes pertenecen a la ficha, no a las acepciones. Los IDs y revisiones no se pueden asignar ni editar mediante una propuesta.
+
+### Editar, añadir y eliminar acepciones
+
+Consulta el catálogo publicado en [public/catalog](https://github.com/alexvkcr/MnemoFlux/tree/main/public/catalog) para conocer los IDs y revisiones. Si una ficha aún conserva el formato histórico, su definición íntegra se identifica provisionalmente como `<id-ficha>-1`, revisión 1. Ejemplo ilustrativo para una ficha que tiene dos acepciones:
+
+```json
+{
+  "schema": 2,
+  "changes": [
+    {
+      "id": "es-ejemplo",
+      "language": "es",
+      "operation": "patch",
+      "meaningChanges": [
+        {"operation": "edit", "id": "es-ejemplo-1", "expectedRevision": 1, "text": "Definición revisada."},
+        {"operation": "remove", "id": "es-ejemplo-2", "expectedRevision": 1},
+        {"operation": "add", "text": "Una acepción adicional."}
+      ]
+    }
+  ]
+}
+```
+
+- `add`: asignación automática de un ID nuevo y revisión 1. Los IDs retirados no se reutilizan.
+- `edit`: conserva el ID; aumenta la revisión cuando cambia el texto. `expectedRevision` es opcional, pero recomendado para rechazar una edición que haya quedado desactualizada.
+- `remove`: retira explícitamente el ID indicado; no se permite dejar la ficha sin acepciones.
+- No se puede editar un ID ni reemplazar el array completo de una ficha existente. No incluir `meaningChanges` conserva todas las acepciones. No se eliminan campos omitidos.
+
+### Reordenar sin alterar los IDs ni las revisiones
+
+```json
+{
+  "schema": 2,
+  "changes": [
+    {
+      "id": "es-ejemplo",
+      "language": "es",
+      "operation": "patch",
+      "meaningOrder": ["es-ejemplo-2", "es-ejemplo-1"]
+    }
+  ]
+}
+```
+
+`meaningOrder` debe enumerar exactamente todos los IDs activos, una vez cada uno. Puede combinarse con operaciones de edición; se aplica después de ellas. Para evitar depender de los IDs recién generados, reordena en una issue posterior cuando añadas acepciones.
+
+### Cambiar de idioma sin modificar los identificadores
+
+```json
+{
+  "schema": 2,
+  "changes": [
+    {
+      "id": "es-ejemplo",
+      "language": "es",
+      "newLanguage": "de",
+      "operation": "patch"
+    }
+  ]
+}
+```
+
+Ejemplo técnico de traslado: en una propuesta real, revisa también que palabra, variantes, acepciones y asociación sean adecuadas para el idioma de destino. El historial local permanece asociado al ID de ficha y conserva las fechas e idiomas originales de los intentos.
+
+## Revisión semántica y compatibilidad
+
+- Antes de decidir qué acepciones incorporar o cómo dividirlas, consulta obligatoriamente el DLE de la RAE para español y contrasta con otras fuentes fiables de Internet. Para otros idiomas consulta diccionarios normativos o especializados equivalentes. Incluye las fuentes y la justificación en el cuerpo de la issue, fuera del bloque JSON.
+- Separa conceptos distintos, no sinónimos o paráfrasis de uno solo. Presenta las acepciones nuevas por separado para aprobación del propietario. No amplíes ni modifiques automáticamente los significados ya estudiados.
+- El esquema 1 se acepta para altas y parches antiguos, incluidas imágenes. Un `meaning` histórico se convierte en una única acepción. Si una ficha tiene varias acepciones, una issue schema 1 que intente modificar su `meaning` se rechaza; debe reformularse con schema 2. Un parche sin `meaning` no altera las acepciones. Este rechazo evita pérdidas accidentales.
+- El catálogo leído puede ser un array histórico o el envoltorio nativo `{"version":1,"entries":[...]}`. Al publicar una issue, solo los catálogos afectados se serializan en formato nativo; las definiciones históricas se conservan íntegramente como una acepción provisional, sin división automática.
+- El publicador guarda los IDs retirados para evitar reutilización. La app conserva el historial local; la reevaluación del dominio por cambios semánticos se activará en las fases correspondientes del refactor.

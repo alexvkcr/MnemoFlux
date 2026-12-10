@@ -9,12 +9,19 @@ test('legacy catalogs preserve every entry and exact text, without semantic spli
  for(const file of readdirSync(new URL('../public/catalog/',import.meta.url)).filter(f=>/^[a-z]{2}\.json$/.test(f))){
   const input=JSON.parse(readFileSync(new URL('../public/catalog/'+file,import.meta.url),'utf8'));
   const normalized=normalizeCatalog(input,file.slice(0,2));collections.push(normalized);
-  assert.equal(normalized.length,input.length);
-  for(let i=0;i<input.length;i++){
-   const {meanings,...compat}=normalized[i];
-   // Optional missing fields remain absent when serialized.
-   assert.deepEqual(JSON.parse(JSON.stringify(compat)),input[i]);
-   assert.deepEqual(meanings,[{id:input[i].id+'-1',text:input[i].meaning,revision:1}]);
+  const entries=Array.isArray(input)?input:input.entries;
+  assert.equal(normalized.length,entries.length);
+  for(let i=0;i<entries.length;i++){
+   const {meaning,meanings,...rest}=normalized[i];
+   const raw=entries[i];
+   if(raw.meanings===undefined){
+    assert.deepEqual(JSON.parse(JSON.stringify({...rest,meaning})),raw);
+    assert.deepEqual(meanings,[{id:raw.id+'-1',text:raw.meaning,revision:1}]);
+   }else{
+    const {meaning: _legacy,...native}=raw;
+    assert.deepEqual(JSON.parse(JSON.stringify({...rest,meanings})),native);
+    assert.equal(meaning,meanings.map(m=>m.text).join('\n'));
+   }
   }
  }
  const all=combineCatalogs(collections);

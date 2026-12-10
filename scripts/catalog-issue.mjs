@@ -1,11 +1,10 @@
 import sharp from 'sharp';
 
-const LANGUAGES=new Set(['es','en','de','fr','it']);
-const REQUIRED=['word','meaning','bridge','association'];
+import {LANGUAGES,validId,validateChange,readCatalog,checkCatalogs,applyChange,serializeCatalog} from './catalog-model.mjs';
+export {validateChange} from './catalog-model.mjs';
 const LIMIT=10*1024*1024;
 const imagePath=id=>`public/images/${id}.webp`;
 const canonicalImage=id=>`images/${id}.webp`;
-const validId=id=>typeof id==='string'&&/^([a-z]{2})-[a-z0-9-]{1,120}$/.test(id);
 const issueImageRe=/!\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g;
 export function attachmentMap(body){
  const clean=body.replace(/```[\s\S]*?```/g,'');
@@ -42,19 +41,6 @@ async function fetchImage(url){
  const bytes=Buffer.from(await response.arrayBuffer());
  return normalizeImage(bytes);
 }
-export function validateChange(change){
- if(!change||!validId(change.id)||!LANGUAGES.has(change.language)||!change.id.startsWith(change.language+'-'))throw Error('Identificador o idioma inválido.');
- if(!['upsert','patch','delete'].includes(change.operation))throw Error('Operación inválida.');
- for(const key of REQUIRED){
-  if(change[key]!==undefined&&(typeof change[key]!=='string'||change[key].length>3500||!change[key].trim()))throw Error(`Campo ${key} inválido.`);
- }
- if(change.category!==undefined&&(typeof change.category!=='string'||change.category.length>120))throw Error('Categoría inválida.');
- if(change.variants!==undefined&&(!Array.isArray(change.variants)||change.variants.some(v=>typeof v!=='string'||v.length>150)))throw Error('Variantes inválidas.');
- if(change.image!==undefined&&!['set','remove'].includes(change.image))throw Error('Imagen: usa "set" o "remove".');
- if(change.imageBlobSha!==undefined && (!/^[0-9a-f]{40}$/i.test(change.imageBlobSha)||change.image!=='set'))
-  throw Error('imageBlobSha requiere SHA de Git válido e image: "set".');
- if(change.operation==='delete'&&change.image!==undefined)throw Error('No adjuntes imagen a una eliminación de palabra.');
-}
 export function isAuthorizedCatalogIssue(context){
  const {action,issue,label,sender}=context.payload;
  const owner=context.repo.owner;
@@ -73,45 +59,40 @@ export async function processCatalogIssue({github,context,core}){
  const match=body.match(/```json\s*([\s\S]*?)\s*```/);
  if(!match)throw Error('La issue necesita un bloque JSON.');
  const data=JSON.parse(match[1]);
- if(data.schema!==1||!Array.isArray(data.changes)||data.changes.length<1||data.changes.length>20)throw Error('Se esperan entre 1 y 20 cambios (schema 1).');
+ if(!data||![1,2].includes(data.schema)||!Array.isArray(data.changes)||data.changes.length<1||data.changes.length>20)throw Error('Se esperan entre 1 y 20 cambios (schema 1 o 2).');
  const images=attachmentMap(body);
  const ids=new Set();
  const {owner,repo}=context.repo;
  const head=await github.rest.git.getRef({owner,repo,ref:'heads/main'});
  const parent=head.data.object.sha;
  const commit=await github.rest.git.getCommit({owner,repo,commit_sha:parent});
- const files=new Map();const tree=[];
+ const files=new Map();const tree=[];const touched=new Set();
+ // Read all languages from the same immutable parent to enforce global identity
+ // and make transfers atomic. No file is written until the whole batch validates.
+ for(const language of LANGUAGES){
+  const path=`public/catalog/${language}.json`;
+  let source=[];
+  try{
+   const response=await github.rest.repos.getContent({owner,repo,path,ref:parent});
+   if(Array.isArray(response.data)||response.data.type!=='file')throw Error('Catálogo inválido');
+   source=JSON.parse(Buffer.from(response.data.content,'base64').toString('utf8'));
+  }catch(error){if(error.status!==404)throw error}
+  files.set(language,readCatalog(source,language));
+ }
+ checkCatalogs(files);
  for(const change of data.changes){
-  validateChange(change);
+  validateChange(change,data.schema);
   if(change.imageBlobSha && context.payload.issue.user.login !== owner)throw Error('Solo el propietario puede incorporar blobs mediante SHA; los colaboradores deben adjuntar la imagen a la issue.');
   if(ids.has(change.id))throw Error(`Entrada duplicada: ${change.id}`);
   ids.add(change.id);
-  if(!files.has(change.language)){
-   const path=`public/catalog/${change.language}.json`;
-   let entries=[];
-   try{
-    const response=await github.rest.repos.getContent({owner,repo,path,ref:'main'});
-    if(Array.isArray(response.data)||response.data.type!=='file')throw Error('Catálogo inválido');
-    entries=JSON.parse(Buffer.from(response.data.content,'base64').toString('utf8'));
-    if(!Array.isArray(entries))throw Error('El catálogo debe ser un array');
-   }catch(error){if(error.status!==404)throw error;}
-   files.set(change.language,entries);
-  }
-  const entries=files.get(change.language);
-  const index=entries.findIndex(e=>e.id===change.id);
-  const previous=index<0?null:entries[index];
-  if(change.operation==='delete'){
-   if(!previous)throw Error(`No existe ${change.id}`);
-   entries.splice(index,1);
+  const {previous,next,languages}=applyChange(files,change,data.schema);
+  for(const language of languages)touched.add(language);
+  checkCatalogs(files);
+  if(!next){
+   if(images.has(change.id))throw Error('No adjuntes imagen a una eliminación de palabra.');
    if(previous.image)tree.push({path:imagePath(change.id),mode:'100644',type:'blob',sha:null});
    continue;
   }
-  if(!previous&&!REQUIRED.every(key=>typeof change[key]==='string'&&change[key].trim()))throw Error(`Para crear ${change.id} hay que aportar palabra, significado, puente y asociación.`);
-  if(change.operation==='patch'&&!previous)throw Error(`No existe la entrada que quieres modificar: ${change.id}`);
-  const next={...previous,...Object.fromEntries(Object.entries(change).filter(([key])=>!['operation','image','imageBlobSha'].includes(key))),id:change.id,language:change.language};
-  for(const key of REQUIRED)next[key]=next[key].trim();
-  next.category=next.category||'';
-  next.variants=next.variants||[];
   if(change.image==='set'){
    const url=images.get(change.id);
    if(Boolean(url)===Boolean(change.imageBlobSha))throw Error(`Debes usar exactamente una fuente de imagen para ${change.id}: adjunto o imageBlobSha.`);
@@ -128,12 +109,11 @@ export async function processCatalogIssue({github,context,core}){
   }else if(images.has(change.id)){
    throw Error(`La issue adjunta una imagen a ${change.id}, pero falta image: "set" en el JSON.`);
   }
-  if(index>=0)entries[index]=next;else entries.push(next);
  }
  for(const id of images.keys())if(!ids.has(id))throw Error(`Adjunto sin entrada correspondiente: ${id}`);
- for(const [language,entries] of files){
+ for(const language of touched){
   const path=`public/catalog/${language}.json`;
-  const content=JSON.stringify(entries.sort((a,b)=>a.word.localeCompare(b.word,'es')),null,2)+'\n';
+  const content=serializeCatalog(files.get(language));
   const blob=await github.rest.git.createBlob({owner,repo,content,encoding:'utf-8'});
   tree.push({path,mode:'100644',type:'blob',sha:blob.data.sha});
  }

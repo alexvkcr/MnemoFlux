@@ -13,7 +13,7 @@
 
 ## 2. Catálogo y esquema
 
-- Fuente de verdad: `public/catalog/<language>.json`, un JSON por idioma. Las entradas tienen `id` estable (`es-gaban`), palabra, puente, significado, asociación, variantes y categoría opcionales.
+- Fuente de verdad: `public/catalog/<language>.json`, un JSON por idioma. Las entradas tienen `id` estable (`es-gaban`), palabra, puente, acepciones, asociación, variantes y categoría opcionales. Se admite el array histórico y el envoltorio nativo versión 1. Cada acepción nativa tiene `id`, `text` y `revision`; IDs inmutables, cambios de texto incrementan la revisión y las eliminaciones son explícitas. Las variantes pertenecen a la ficha. Los IDs retirados no se reutilizan.
 - Cada `VocabEntry` admite **cero o una imagen** en el campo opcional `image: string`. **Nunca** un array, galería o varias URLs por palabra.
 - Una imagen con varias escenas es una única composición; no separar la asociación en múltiples imágenes.
 - Ubicación canónica de imágenes publicadas: `public/images/<id>.webp`. Referencia en catálogo: `images/<id>.webp`. No usar URLs temporales de adjuntos como destino permanente del frontend.
@@ -24,7 +24,7 @@
 ## 3. Dos vías de contribución compatibles
 
 ### A. GitHub Issues → Action
-- Los colaboradores proponen contenido mediante `catalog:` + bloque JSON según [la guía](../docs/ISSUES.md); pueden adjuntar **una** imagen opcional por palabra.
+- Los colaboradores proponen contenido mediante `catalog:` + bloque JSON según [la guía](../docs/ISSUES.md); pueden adjuntar **una** imagen opcional por palabra. Schema 2 permite crear con 1–N acepciones y editar todos los campos salvo IDs; schema 1 sigue admitido sin sustituir múltiples acepciones. El idioma puede cambiar manteniendo el ID y la ruta de imagen. Antes de decidir acepciones, consultar RAE y contrastar otras fuentes fiables (diccionarios equivalentes para otros idiomas); las nuevas acepciones requieren aprobación editorial.
 - Sin campo `image`: cambio solo textual, **no borra** la imagen existente.
 - Alternativa exclusiva para agentes autorizados que publican una **issue del propietario**: el JSON puede utilizar `imageBlobSha` para referenciar un blob de imagen ya enviado a GitHub (SHA válido de 40 caracteres) en vez de un adjunto. Se procesa en la misma Action; no se guarda el SHA en el catálogo y nunca se confunde esta prueba con la de un adjunto nativo.
 - `image: "set"` + adjunto: alta o sustitución de ilustración. `image: "remove"`: eliminación. El binario se descarga, inspecciona, convierte a WebP y guarda en el repositorio junto con la actualización del JSON.

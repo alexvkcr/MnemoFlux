@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readCatalog,checkCatalogs,applyChange,serializeCatalog,validateChange} from '../scripts/catalog-model.mjs';
+const legacy={id:'es-ejemplo',language:'es',word:'Ejemplo',meaning:'Primera idea; también otra.',bridge:'Eje',association:'Un eje',image:'images/es-ejemplo.webp',variants:['Ejemplos'],category:'Español'};
+const fresh=()=>new Map([['es',readCatalog([legacy],'es')],['de',readCatalog([],'de')]]);
+const patch=(props)=>({id:legacy.id,language:'es',operation:'patch',...props});
+test('schema 1 text and image-only changes preserve old definitions, ids and metadata',()=>{
+ const catalogs=fresh();
+ const original=catalogs.get('es').entries[0];
+ assert.deepEqual(original.meanings,[{id:'es-ejemplo-1',text:legacy.meaning,revision:1}]);
+ const {next}=applyChange(catalogs,patch({image:'set'}),1);
+ assert.deepEqual(next,original);
+ const updated=applyChange(catalogs,patch({meaning:'Otro significado'}),1).next;
+ assert.equal(updated.meanings[0].revision,2);
+ assert.equal(updated.meanings[0].id,original.meanings[0].id);
+ assert.equal(updated.image,legacy.image);
+ assert.deepEqual(updated.variants,legacy.variants);
+ assert.equal(JSON.parse(serializeCatalog(catalogs.get('es'))).version,1);
+});
+test('schema 2 creates one or many senses; validates explicit edits and preserves other fields',()=>{
+ const catalogs=fresh();
+ const created=applyChange(catalogs,{id:'es-nueva',language:'es',operation:'upsert',word:'Nueva',bridge:'Puente',association:'Escena',meanings:['Uno','Dos']},2).next;
+ assert.deepEqual(created.meanings,[{id:'es-nueva-1',text:'Uno',revision:1},{id:'es-nueva-2',text:'Dos',revision:1}]);
+ const {next}=applyChange(catalogs,patch({meaningChanges:[{operation:'add',text:'Segunda'},{operation:'edit',id:'es-ejemplo-1',text:'Primera',expectedRevision:1}],meaningOrder:['es-ejemplo-2','es-ejemplo-1'],word:'Ejemplo cambiado',variants:[],category:'',bridge:'Otro puente',association:'Otra escena'}),2);
+ assert.deepEqual(next.meanings,[{id:'es-ejemplo-2',text:'Segunda',revision:1},{id:'es-ejemplo-1',text:'Primera',revision:2}]);
+ assert.equal(next.image,legacy.image);assert.equal(next.word,'Ejemplo cambiado');assert.deepEqual(next.variants,[]);assert.equal(next.category,'');assert.equal(next.bridge,'Otro puente');assert.equal(next.association,'Otra escena');
+ assert.throws(()=>applyChange(catalogs,patch({meaning:'No perder varias'}),1),/varias acepciones/);
+ assert.throws(()=>applyChange(catalogs,{...patch({meanings:['No']}),operation:'upsert'},2),/meaningChanges/);
+ assert.throws(()=>applyChange(catalogs,patch({meaningChanges:[{operation:'edit',id:'es-ejemplo-1',text:'Desfasado',expectedRevision:1}]}),2),/revisión/);
+ assert.throws(()=>applyChange(catalogs,patch({meaningOrder:['es-ejemplo-1']}),2),/exactamente/);
+ checkCatalogs(catalogs);
+});
+test('explicit removal, no reused sense ids, no empty entries or renamed ids',()=>{
+ const catalogs=fresh();
+ applyChange(catalogs,patch({meaningChanges:[{operation:'add',text:'Dos'}]}),2);
+ const removed=applyChange(catalogs,patch({meaningChanges:[{operation:'remove',id:'es-ejemplo-2'}]}),2).next;
+ assert.deepEqual(removed.retiredMeaningIds,['es-ejemplo-2']);
+ assert.throws(()=>applyChange(catalogs,patch({meaningChanges:[{operation:'remove',id:'es-ejemplo-1'}]}),2),/al menos/);
+ const added=applyChange(catalogs,patch({meaningChanges:[{operation:'add',text:'Tres'}]}),2).next;
+ assert.equal(added.meanings[1].id,'es-ejemplo-3');
+ assert.throws(()=>validateChange(patch({newId:'es-other'}),2),/Campos/);
+ assert.throws(()=>validateChange(patch({meaningChanges:[{operation:'edit',id:'es-ejemplo-1',newId:'es-other',text:'X'}]}),2),/Campos/);
+ checkCatalogs(catalogs);
+});
+test('language transfers retain all identities, image and revisions; retired entry cannot be recreated',()=>{
+ const catalogs=fresh();
+ const move=applyChange(catalogs,patch({newLanguage:'de'}),2);
+ assert.deepEqual(move.languages,['es','de']);assert.equal(catalogs.get('es').entries.length,0);
+ assert.equal(move.next.id,legacy.id);assert.equal(move.next.language,'de');assert.equal(move.next.image,legacy.image);
+ assert.deepEqual(move.next.meanings,move.previous.meanings);
+ checkCatalogs(catalogs);
+ applyChange(catalogs,{id:legacy.id,language:'de',operation:'patch',word:'Ejemplo nuevo'},1);
+ assert.throws(()=>applyChange(catalogs,{id:legacy.id,language:'es',operation:'upsert',word:'X',bridge:'X',association:'X',meanings:['X']},2),/existente o retirado/);
+ applyChange(catalogs,{id:legacy.id,language:'de',operation:'delete'},2);
+ assert.throws(()=>applyChange(catalogs,{id:legacy.id,language:'es',operation:'upsert',word:'X',bridge:'X',association:'X',meanings:['X']},2),/existente o retirado/);
+ checkCatalogs(catalogs);
+});
+test('reject invalid schemas, new meanings, duplicate ids and attempts to edit revisions',()=>{
+ assert.throws(()=>validateChange(patch({}),3),/Esquema/);
+ assert.throws(()=>validateChange({...patch({meanings:[]}),operation:'upsert'},2),/array/);
+ assert.throws(()=>validateChange(patch({meaningChanges:[{operation:'add',text:'  '}]}),2),/Texto/);
+ assert.throws(()=>validateChange(patch({meaningChanges:[{operation:'add',text:'X',id:'es-other'}]}),2),/Campos/);
+ assert.throws(()=>validateChange(patch({meaningChanges:[{operation:'edit',id:'es-ejemplo-1',text:'X',revision:5}]}),2),/Campos/);
+ assert.throws(()=>readCatalog({version:2,entries:[]},'es'),/Formato/);
+ const catalogs=fresh();catalogs.get('de').entries.push({...catalogs.get('es').entries[0],language:'de'});
+ assert.throws(()=>checkCatalogs(catalogs),/duplicado/);
+});

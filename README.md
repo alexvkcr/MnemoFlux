@@ -26,13 +26,13 @@ Las palabras y asociaciones están publicadas como JSON en `public/catalog/es.js
 
 No hay formularios de edición de vocabulario dentro de la aplicación. **Cualquier persona puede proponer** palabras, asociaciones e imágenes mediante [GitHub Issues](https://github.com/alexvkcr/MnemoFlux/issues/new); el propietario es quien decide qué se publica. También pueden utilizarse commits directos autorizados. Para los ejemplos y las aprobaciones consulta [la guía de Issues](docs/ISSUES.md) y las [reglas de arquitectura](rules/PROJECT_RULES.md).
 
-La acción `.github/workflows/catalog-issue.yml` solo procesa issues creadas por el propietario cuyo título comience por `catalog:`. La issue debe incluir un bloque JSON con `schema: 1` y entre 1 y 20 cambios. `operation` puede ser `upsert` (alta o actualización), `patch` (cambio parcial de una entrada existente) o `delete` (eliminar entrada). Una actualización parcial no borra los campos omitidos.
+La acción `.github/workflows/catalog-issue.yml` procesa issues `catalog:` del propietario o aprobadas por él. El esquema recomendado es `schema: 2` (entre 1 y 20 cambios); se conserva la compatibilidad con schema 1. `operation` admite `upsert`, `patch` o `delete`. Las altas usan `meanings`; las ediciones usan `meaningChanges` y opcionalmente `meaningOrder`. `newLanguage` permite trasladar una ficha conservando su ID. Los campos omitidos no se borran. Consulta [la guía de Issues](docs/ISSUES.md).
 
 **Ejemplo de edición parcial y asignación de una imagen:**
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "changes": [
     {
       "id": "es-gaban",
@@ -87,4 +87,4 @@ Ajustes permite exportar la última copia anterior y la copia previa a la últim
 
 ### Modelo de acepciones y versiones
 
-La fase 2 introduce el lector de catálogos con acepciones, la exportación de catálogo versionada y el progreso lógico v2 compatible con copias v1. El catálogo publicado y las issues permanecen en el formato histórico hasta adaptar el publicador. La migración del progreso es diferida y conserva una copia v1 y la última copia v2. Consulta [el diseño y la recuperación](docs/MEANINGS_MODEL.md). Cierra otras pestañas y exporta una copia externa antes de actualizar.
+La fase 2 introduce el lector de catálogos con acepciones, la exportación de catálogo versionada y el progreso lógico v2 compatible con copias v1. Desde la fase 3, el publicador admite ambos formatos de catálogo y ambos esquemas de issue. Solo convierte los catálogos afectados al publicar; no realiza divisiones semánticas automáticas. La migración del progreso es diferida y conserva una copia v1 y la última copia v2. Consulta [el diseño y la recuperación](docs/MEANINGS_MODEL.md). Cierra otras pestañas y exporta una copia externa antes de actualizar.
