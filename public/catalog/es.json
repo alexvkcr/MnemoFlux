@@ -122,6 +122,19 @@
     "image": "images/es-adusto.webp"
   },
   {
+    "id": "es-aedo",
+    "language": "es",
+    "word": "Aedo",
+    "variants": [
+      "Aeda"
+    ],
+    "meaning": "Cantor épico de la antigua Grecia.",
+    "bridge": "Al dedo",
+    "association": "El ciego Homero canta sus poemas épicos con el dedo índice en alto. De repente, se mete el dedo entero en la boca y, al sacarlo, trae una escena diminuta sobre su yema y la muestra al público mientras continúa cantando. Vuelve a chuparse el dedo y esta vez trae a Ulises atado al mástil de su barco.",
+    "category": "Vocabulario español",
+    "image": "images/es-aedo.webp"
+  },
+  {
     "id": "es-alipori",
     "language": "es",
     "word": "Alipori",
