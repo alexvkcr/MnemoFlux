@@ -109,6 +109,19 @@
     "image": "images/es-adocenar.webp"
   },
   {
+    "id": "es-adusto",
+    "language": "es",
+    "word": "Adusto",
+    "variants": [
+      "Adustez"
+    ],
+    "meaning": "(Cualidad de ser) quemado, tostado o ardiente; poco tratable, huraño o malhumorado; o seco, severo o desabrido.",
+    "bridge": "Adulto + Busto",
+    "association": "Un adulto muy feliz intenta abrazar un busto de piedra. El busto le da un cabezazo y le escupe fuego. El adulto queda chamuscado y, de mal humor, escupe al busto, frunce el ceño, cruza los brazos y le da la espalda.",
+    "category": "Vocabulario español",
+    "image": "images/es-adusto.webp"
+  },
+  {
     "id": "es-alipori",
     "language": "es",
     "word": "Alipori",
