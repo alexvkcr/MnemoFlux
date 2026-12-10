@@ -162,7 +162,7 @@ async function verifyViewer(page,scope,{escape=false}={}){
  const viewer=page.getByRole('dialog',{name:/Imagen ampliada de/});
  const close=viewer.getByRole('button',{name:'Cerrar imagen ampliada'});
  await expect(viewer).toBeVisible();await expect(close).toBeFocused();
- const img=viewer.getByRole('img');
+ const img=viewer.getByRole('img',{name:/Ilustración de la asociación mnemotécnica de/});
  await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
  const metrics=await img.evaluate(el=>{const r=el.getBoundingClientRect();const d=el.closest('dialog').getBoundingClientRect();return {w:r.width,h:r.height,nw:el.naturalWidth,nh:el.naturalHeight,viewport:window.innerWidth,viewportHeight:window.innerHeight,dialogWidth:d.width,dialogHeight:d.height,top:r.top,bottom:r.bottom,fit:getComputedStyle(el).objectFit,mobile:matchMedia('(max-width:767px),(pointer:coarse)').matches};});
  expect(metrics.fit).toBe('contain');expect(metrics.dialogWidth).toBeCloseTo(metrics.viewport,0);expect(metrics.dialogHeight).toBeCloseTo(metrics.viewportHeight,0);

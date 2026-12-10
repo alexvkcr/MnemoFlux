@@ -36,7 +36,7 @@ export function AssociationImage({entry}:{entry:VocabEntry}){
     onCancel={e=>{e.preventDefault();e.stopPropagation();setOpen(false)}}
     onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();setOpen(false)}}}
     onClick={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
-    <button ref={closeButton} type="button" className="association-lightbox-close" aria-label="Cerrar imagen ampliada" title="Cerrar imagen" onClick={()=>setOpen(false)}><X size={28}/></button>
+    <button ref={closeButton} type="button" className="association-lightbox-close" aria-label="Cerrar imagen ampliada" title="Cerrar imagen" onClick={()=>setOpen(false)}><X size={28} aria-hidden="true" focusable="false"/></button>
     {failed?<p role="alert" className="association-lightbox-error">No se pudo cargar la ilustración.</p>:<img src={src} alt={alt} onError={()=>setFailed(true)}/>}
   </dialog>}
  </figure>;
