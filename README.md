@@ -92,3 +92,7 @@ La fase 2 introduce el lector de catálogos con acepciones, la exportación de c
 ### Interfaz de acepciones
 
 Cada significado se presenta en su propio recuadro. En el repaso directo se recuerdan todas las acepciones sin anticipar su número; en el inverso solo se muestra una. El recuerdo parcial permite seleccionar lo recordado, también en los modos asistidos, sin contar como acierto completo. La fase 6 prioriza acepciones no evaluadas u olvidadas y exige una prueba conjunta inmediata para dominar fichas múltiples. Un parcial o fallo aislado adelanta el vencimiento; dos consecutivos hacen retroceder el dominio. Las ampliaciones reales requieren repaso conjunto, preservando todos los intentos históricos. Consulta [el modelo y la transición](docs/MEANINGS_MODEL.md).
+
+### Estadísticas y seguimiento por acepción
+
+Estadísticas distingue resultados tradicionales completos, parciales y fallos, cobertura del catálogo y precisión de reconocimiento y evocación. Los modos asistidos se contabilizan aparte. En Revisar, abre una ficha para consultar cada acepción, su última evaluación, el historial y los requisitos de repaso conjunto. Los intentos históricos sin evidencia individual no se convierten en aciertos o fallos por acepción. El progreso y las estadísticas permanecen locales.

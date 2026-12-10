@@ -74,3 +74,7 @@
 
 - Mantener los umbrales temporales y de calidad configurados. Una ficha múltiple nueva o que deba recuperar el dominio exige una evocación inmediata conjunta de todas las acepciones vigentes, además de esos umbrales. Un único parcial o fallo no retira el dominio; dos consecutivos sí. Los modos asistidos y las segundas oportunidades no afectan al dominio, vencimientos ni prioridad adaptativa.
 - Distinguir las divisiones puras de definiciones históricas de las ampliaciones reales. Conservar el dominio anterior en la transición de divisiones puras, sin inventar evidencia individual. Ampliaciones o revisiones de acepción requieren repaso conjunto; conservar todos los intentos y no renombrar IDs. No retrasar el repaso conjunto pendiente con aciertos inversos.
+
+## 8. Estadísticas por acepción
+
+- Las estadísticas son proyecciones de solo lectura de los intentos registrados. Distinguir resultados de palabra, reconocimiento y evocación por acepción, ejercicios asistidos y repeticiones. No imputar evidencia ausente, ni atribuir intentos de revisiones anteriores a la acepción vigente. Conservar los resultados parciales como categoría independiente; excluir segundas oportunidades de las tasas principales.

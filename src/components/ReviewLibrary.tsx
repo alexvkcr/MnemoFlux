@@ -1,12 +1,14 @@
 import {useEffect,useMemo,useState} from 'react';
 import {Heart,Search,X} from 'lucide-react';
-import {entryWordLabel,matchesEntrySearch,isAssistedDirection,isIncompleteGrade,nextDueAt,stateFor} from '../lib/engine';
+import {entryWordLabel,matchesEntrySearch,isAssistedDirection,isIncompleteGrade,learningSummary} from '../lib/engine';
 import type {Language,LocalState,RecallGrade,VocabEntry} from '../types';
 import {AssociationImage} from './AssociationImage';
 import {MeaningBoxes} from './MeaningBoxes';
+import {EntryMeaningStatistics,AttemptMeaningEvidence} from './MeaningStatistics';
+import {indexAttempts} from '../lib/statistics.mjs';
 
-type Filter='all'|'new'|'discovered'|'due'|'learning'|'consolidating'|'mastered';
-type Item={entry:VocabEntry;status:string;dueAt:number|null};
+type Filter='all'|'new'|'discovered'|'due'|'learning'|'consolidating'|'mastered'|'joint'|'proof';
+type Item={entry:VocabEntry;status:string;dueAt:number|null;needsFullReview:boolean;needsJointProof:boolean};
 const labels:Record<string,string>={new:'Nueva',learning:'Aprendiendo',consolidating:'Consolidando',mastered:'Dominada'};
 const grades:Record<RecallGrade,string>={immediate:'Inmediatamente',association:'Mediante asociación',hint:'Con pista',partial:'Recuerdo parcial',miss:'Fallada'};
 const formatDate=(ts:number)=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'}).format(ts);
@@ -16,18 +18,19 @@ export default function ReviewLibrary({entries,state,languages}:Props){
  const [filter,setFilter]=useState<Filter>('all');
  const [query,setQuery]=useState('');
  const [selectedId,setSelectedId]=useState<string|null>(null);
- const items=useMemo<Item[]>(()=>entries.filter(e=>languages.includes(e.language)).map(entry=>({
-  entry,status:stateFor(entry,state.discoveries,state.attempts),
-  dueAt:nextDueAt(entry,state.discoveries,state.attempts)
- })),[entries,state,languages]);
+ const indexed=useMemo(()=>indexAttempts(state.attempts),[state.attempts]);
+ const items=useMemo<Item[]>(()=>entries.filter(e=>languages.includes(e.language)).map(entry=>{
+  const s=learningSummary(entry,state.discoveries,indexed.get(entry.id)||[]);
+  return {entry,status:s.state,dueAt:s.dueAt,needsFullReview:s.needsFullReview,needsJointProof:s.needsJointProof};
+ }),[entries,state.discoveries,indexed,languages]);
  const now=Date.now();
  const needle=query.trim().toLocaleLowerCase('es-ES');
- const visible=items.filter(({entry,status,dueAt})=>
-  (filter==='all'||filter==='discovered'&&status!=='new'||filter==='due'&&dueAt!==null&&dueAt<=now||filter===status) &&
+ const visible=items.filter(({entry,status,dueAt,needsFullReview,needsJointProof})=>
+  (filter==='all'||filter==='discovered'&&status!=='new'||filter==='due'&&dueAt!==null&&dueAt<=now||filter==='joint'&&needsFullReview||filter==='proof'&&needsJointProof||filter===status) &&
   matchesEntrySearch(entry,needle)
  ).sort((a,b)=>a.entry.word.localeCompare(b.entry.word,'es'));
  const detail=items.find(x=>x.entry.id===selectedId);
- const attempts=detail?state.attempts.filter(a=>a.wordId===detail.entry.id).slice().sort((a,b)=>a.timestamp-b.timestamp):[];
+ const attempts=detail?[...(indexed.get(detail.entry.id)||[])].sort((a,b)=>a.timestamp-b.timestamp):[];
  const reviews=attempts.filter(a=>!a.repeatInSession && !isAssistedDirection(a.direction));
  const assisted=attempts.filter(a=>!a.repeatInSession && a.direction==='association-to-word-meaning');
  const keys=attempts.filter(a=>!a.repeatInSession && a.direction==='keys-to-word-meaning');
@@ -60,6 +63,8 @@ export default function ReviewLibrary({entries,state,languages}:Props){
     <option value="learning">Aprendiendo</option>
     <option value="consolidating">Consolidando</option>
     <option value="mastered">Dominadas</option>
+    <option value="joint">Repaso conjunto pendiente</option>
+    <option value="proof">Sin prueba conjunta inmediata</option>
    </select>
   </div>
   <p className="review-count">{visible.length} de {items.length} palabras</p>
@@ -95,7 +100,8 @@ export default function ReviewLibrary({entries,state,languages}:Props){
       <span>Último repaso</span><strong>{lastReview?formatDate(lastReview.timestamp)+' · '+grades[lastReview.grade]:'Sin repasos'}</strong>
       <span>Próximo repaso</span><strong>{detail.dueAt===null?'No programado':detail.dueAt<=now?'Pendiente':formatDate(detail.dueAt)}</strong>
      </div>
-     {!!attempts.length&&<div className="review-history"><h3>Últimos intentos</h3>{attempts.slice(-5).reverse().map(a=><div key={a.id} className="review-history-row"><span>{formatDate(a.timestamp)}{a.direction==='keys-to-word-meaning'?' · solo claves':a.direction==='association-to-word-meaning'?' · asociación visible':''}{a.repeatInSession?' · segunda oportunidad':''}</span><span className={'pill '+a.grade}>{isAssistedDirection(a.direction)?({immediate:'Completo',association:'Parcial',hint:'Con pista',partial:'Parcial',miss:'Fallo'} as Record<RecallGrade,string>)[a.grade]:grades[a.grade]}</span></div>)}</div>}
+     <EntryMeaningStatistics entry={detail.entry} attempts={attempts} needsFullReview={detail.needsFullReview} needsJointProof={detail.needsJointProof}/>
+     {!!attempts.length&&<div className="review-history"><h3>Últimos intentos</h3>{attempts.slice(-5).reverse().map(a=><div key={a.id} className="history-evidence-item"><div className="review-history-row"><span>{formatDate(a.timestamp)}{a.direction==='keys-to-word-meaning'?' · solo claves':a.direction==='association-to-word-meaning'?' · asociación visible':a.direction==='word-to-meaning'?' · palabra → acepciones':a.direction==='meaning-to-word'?' · acepción → palabra':''}{a.repeatInSession?' · segunda oportunidad':''}</span><span className={'pill '+a.grade}>{isAssistedDirection(a.direction)?({immediate:'Completo',association:'Parcial',hint:'Con pista',partial:'Parcial',miss:'Fallo'} as Record<RecallGrade,string>)[a.grade]:grades[a.grade]}</span></div><AttemptMeaningEvidence entry={detail.entry} attempt={a}/></div>)}</div>}
     </section>
    </div>
   </div>}

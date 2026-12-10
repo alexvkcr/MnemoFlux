@@ -91,3 +91,33 @@
 .meaning-choice input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:#a996fb}
 .partial-recall .card-actions{margin-top:14px;flex-wrap:wrap}
 @media(max-width:600px){.meaning-box{padding:10px 11px;font-size:14px}.partial-recall{padding:12px}.meaning-choice{padding:10px}.partial-recall .card-actions>*{flex:1 1 130px;white-space:normal}}
+
+/* Phase 7: meaningful per-sense statistics without dense tables on mobile. */
+.sense-section{margin-top:19px;min-width:0}
+.sense-section h4{font-size:13px;margin:17px 0 10px;color:#dacaff}
+.sense-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin:10px 0 14px}
+.sense-metrics>div{background:#151628;border:1px solid #35354c;border-radius:10px;padding:12px 9px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sense-metrics strong{font-size:21px;color:#eee9ff}
+.sense-metrics span{font-size:11px;color:#b1b1c8;line-height:1.4}
+.sense-direction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.sense-result{display:flex;flex-direction:column;gap:6px;min-width:0;background:#151628;border:1px solid #35354c;border-radius:9px;padding:10px}
+.sense-result>span{font-size:12px;color:#ddd9ee;font-weight:650}
+.sense-result strong{font-size:15px;color:#f1edff}
+.sense-result small,.attempt-evidence-note{font-size:11px;color:#aaaac3}
+.sense-result .progress{height:5px}
+.sense-note{background:#29243c;border:1px solid #524569;border-radius:9px;padding:11px;font-size:12px;line-height:1.6;color:#e0d9fa;margin:12px 0}
+.sense-stat-card{border:1px solid #48455f;border-radius:10px;padding:13px;margin:10px 0;background:#1a1b2c;min-width:0}
+.sense-stat-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.sense-stat-heading strong{font-size:12px;color:#d9ceff}
+.sense-stat-text{font-size:14px;color:#eeeafa;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.sense-stat-card details summary,.attempt-evidence summary{cursor:pointer;color:#baa6ff;font-size:12px;line-height:1.5}
+.history-evidence-item{border-bottom:1px solid #34354b;padding-bottom:9px;margin-bottom:4px}
+.history-evidence-item:last-child{border-bottom:0}
+.history-evidence-item .history-line,.history-evidence-item .review-history-row{border:0}
+.attempt-evidence,.attempt-evidence-note{display:block;margin:0 0 4px;overflow-wrap:anywhere}
+.attempt-evidence ul{list-style:none;padding:0;margin:8px 0}
+.attempt-evidence li{display:flex;flex-direction:column;gap:3px;padding:8px 10px;margin:5px 0;background:#171828;border-radius:6px;font-size:12px;color:#ddd9eb}
+.attempt-evidence p{font-size:12px;margin:5px 0}
+.evidence-correct{color:#8ed8ac;font-weight:650}
+.evidence-miss{color:#f2a7af;font-weight:650}
+@media(max-width:480px){.sense-direction-grid{grid-template-columns:1fr}.sense-stat-card{padding:10px}.sense-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}

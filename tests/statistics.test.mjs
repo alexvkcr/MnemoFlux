@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {indexAttempts,reviewStatistics,entryMeaningStatistics,catalogMeaningStatistics,attemptEvidence} from '../src/lib/statistics.mjs';
+import {meaningProgress,learningSummary} from '../src/lib/engine.mjs';
+const m=(id,revision=1,text=id)=>({id,revision,text});
+const e={id:'es-prueba',word:'Prueba',language:'es',meanings:[m('a'),m('b')]};
+const refs=e=>e.meanings.map(({id,revision})=>({id,revision}));
+const a=(id,grade,direction,tested,ids=[],wordRecalled,extra={})=>({id,wordId:e.id,language:'es',timestamp:Number(id)||1,sessionId:'s',grade,direction,...(tested?{meaningRecall:{tested,recalledIds:ids,...(wordRecalled===undefined?{}:{wordRecalled})}}:{}),...extra});
+const all=refs(e);
+test('word statistics count partial separately and exclude retries and assisted',()=>{
+ const attempts=[a('1','immediate','word-to-meaning',all,['a','b']),a('2','partial','word-to-meaning',all,['a']),a('3','miss','meaning-to-word',[all[1]],[],false),a('4','hint','meaning-to-word',[all[0]],[],true),a('5','association',undefined),a('6','immediate','word-to-meaning',all,['a','b'],undefined,{repeatInSession:true}),a('7','association','association-to-word-meaning'),a('8','partial','association-to-word-meaning',all,['a'],false),a('9','immediate','keys-to-word-meaning',all,['a','b'],true),a('10','miss','keys-to-word-meaning',all,[],false),a('11','immediate','keys-to-word-meaning',all,['a','b'],true,{repeatInSession:true})];
+ const s=reviewStatistics(attempts);
+ assert.deepEqual([s.total,s.correct,s.partial,s.miss,s.retries,s.withoutEvidence],[5,3,1,1,1,1]);
+ assert.deepEqual(s.grades,{immediate:1,association:1,hint:1,partial:1,miss:1});
+ assert.deepEqual(s.directions,{inverse:2,direct:2,legacy:1});
+ assert.deepEqual(s.association,{total:2,complete:0,partial:2,miss:0,other:0,wordKnown:1,wordCorrect:0,withoutEvidence:1});
+ assert.deepEqual(s.keys,{total:2,complete:1,partial:0,miss:1,other:0,wordKnown:2,wordCorrect:1,withoutEvidence:0});
+ assert.equal(s.correct+s.partial+s.miss,s.total);
+});
+test('individual statistics separate recognition, evocation and assisted partial',()=>{
+ const attempts=[a('1','partial','word-to-meaning',all,['a']),a('2','immediate','meaning-to-word',[all[1]],[],true),a('3','miss','meaning-to-word',[all[0]],[],false),a('4','immediate','word-to-meaning',all,['a','b'],undefined,{repeatInSession:true}),a('5','partial','association-to-word-meaning',all,['b'],true),a('6','partial','keys-to-word-meaning',all,[],true),a('7','immediate',undefined)];
+ const summary=entryMeaningStatistics(e,attempts),[x,y]=summary.rows;
+ assert.deepEqual([x.recallTested,x.recallSuccessful,x.recognitionTested,x.recognitionSuccessful,x.lastFailed],[1,1,1,0,true]);
+ assert.deepEqual([y.recallTested,y.recallSuccessful,y.recognitionTested,y.recognitionSuccessful,y.lastFailed],[1,0,1,1,false]);
+ assert.deepEqual(x.association,{tested:1,correct:0,failed:1});assert.deepEqual(y.association,{tested:1,correct:1,failed:0});
+ assert.deepEqual(y.keys,{tested:1,correct:0,failed:1});
+ assert.deepEqual(summary.rows.map(({association,keys,...row})=>row),meaningProgress(e,attempts));
+ assert.equal(summary.reviews.withoutEvidence,1);
+});
+test('unknown historical evidence is neither a sense-level success nor a failure',()=>{
+ const attempts=[a('1','immediate','word-to-meaning'),a('2','miss','meaning-to-word'),a('3','immediate','meaning-to-word',[all[0]],[]),a('4','immediate','association-to-word-meaning')];
+ const s=entryMeaningStatistics(e,attempts);
+ assert.equal(s.reviews.correct,2);assert.equal(s.reviews.withoutEvidence,3);
+ assert.equal(s.rows.every(r=>r.tested===0&&r.association.tested===0),true);
+ assert.equal(attemptEvidence(e,attempts[0]).known,false);
+ assert.equal(attemptEvidence(e,attempts[2]).rows[0].recalled,null);
+ assert.equal(attemptEvidence(e,attempts[3]).wordRecalled,null);
+});
+test('revised and deleted senses keep historical evidence without current text or inflated coverage',()=>{
+ const updated={...e,meanings:[m('a',2,'Texto nuevo'),m('c')]};
+ const attempts=[a('1','immediate','word-to-meaning',all,['a','b']),a('2','partial','association-to-word-meaning',all,['a'],false),a('3','immediate','word-to-meaning',[{id:'a',revision:2},{id:'c',revision:1}],['a','c']),a('4','miss','word-to-meaning',all,[],undefined,{repeatInSession:true})];
+ const s=entryMeaningStatistics(updated,attempts);
+ assert.equal(s.obsoleteTraditional,2);assert.equal(s.obsoleteAssisted,2);
+ assert.deepEqual(s.rows.map(r=>[r.id,r.tested,r.successful]),[['a',1,1],['c',1,1]]);
+ const detail=attemptEvidence(updated,attempts[0]);
+ assert.equal(detail.rows[0].text,null);assert.equal(detail.rows[1].text,null);assert.equal(detail.rows[0].recalled,true);
+ assert.equal(attemptEvidence(updated,attempts[2]).rows[0].text,'Texto nuevo');
+ assert.equal(attemptEvidence(undefined,attempts[0]).rows[0].text,null);
+});
+test('history distinguishes reverse recognition from direct recall and assisted word recall',()=>{
+ const reverse=attemptEvidence(e,a('1','immediate','meaning-to-word',[all[0]],[],true));
+ assert.equal(reverse.inverse,true);assert.equal(reverse.rows[0].recalled,true);
+ assert.equal(reverse.rows.length,1);assert.equal(reverse.rows[0].text,'a');
+ const assisted=attemptEvidence(e,a('2','partial','keys-to-word-meaning',all,['b'],false));
+ assert.equal(assisted.assisted,true);assert.equal(assisted.wordRecalled,false);
+ assert.deepEqual(assisted.rows.map(r=>r.recalled),[false,true]);
+});
+test('catalog coverage uses current entries and IDs, preserves evidence when language changes',()=>{
+ const second={id:'de-other',word:'Other',language:'de',meanings:[m('c')]};
+ const moved={...e,language:'de'};
+ const attempts=[a('1','partial','word-to-meaning',all,['a']),a('2','immediate','meaning-to-word',[all[0]],[],true),a('3','immediate','keys-to-word-meaning',all,['a','b'],true),a('4','immediate','word-to-meaning',[{id:'c',revision:1}],['c'],undefined,{wordId:second.id,language:'de'}),a('5','immediate','word-to-meaning',all,['a','b'],undefined,{wordId:'removed'})];
+ const before=JSON.stringify(attempts);
+ const s=catalogMeaningStatistics([moved,second],attempts);
+ assert.deepEqual([s.total,s.evaluated,s.evoked,s.recognized,s.lastFailed],[3,3,2,1,1]);
+ assert.deepEqual(s.recognition,{tested:1,correct:1,failed:0});assert.deepEqual(s.recall,{tested:3,correct:2,failed:1});
+ assert.deepEqual(s.keys,{tested:2,correct:2,failed:0});
+ assert.equal(catalogMeaningStatistics([second],attempts).total,1);
+ assert.equal(indexAttempts(attempts).get(e.id).length,3);
+ assert.equal(JSON.stringify(attempts),before);
+ assert.equal(reviewStatistics(attempts).total,4);
+});
+test('empty data produces zero counts, no false coverage and no mutation of learning summary',()=>{
+ const d=[{wordId:e.id,timestamp:0}],attempts=[];
+ const before=learningSummary(e,d,attempts);
+ const s=catalogMeaningStatistics([e],attempts);
+ assert.equal(s.total,2);assert.equal(s.evaluated,0);
+ assert.deepEqual(s.recall,{tested:0,correct:0,failed:0});
+ assert.deepEqual(learningSummary(e,d,attempts),before);
+ assert.equal(catalogMeaningStatistics([],attempts).total,0);
+});
