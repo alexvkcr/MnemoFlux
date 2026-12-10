@@ -36,3 +36,7 @@ El navegador real de CI no equivale al navegador personal ni a una prueba en har
 ## Pendiente editorial independiente
 
 Rabiza: mantener las tres acepciones aprobadas y la asociación e imagen existentes hasta aprobar y publicar la nueva composición. Véase [CATALOG_REVIEW.md](CATALOG_REVIEW.md).
+
+## Visor ampliado
+
+Se utiliza un diálogo nativo modal compartido por todas las secciones que muestran la imagen de asociación. Las pruebas de navegador comprueban apertura, resolución en escritorio, ocupación de pantalla en emulación móvil, cierre por X/Escape, foco, ficha de revisión subyacente y conservación del progreso. Se añade un nombre accesible explícito al selector Dirección para corregir el bloqueo de los escenarios anteriores; no cambia ninguna modalidad de aprendizaje.

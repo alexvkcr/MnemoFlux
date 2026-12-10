@@ -8,9 +8,9 @@ const DAY=86400000;
 const migration=Date.parse('2026-12-10T21:56:04Z');
 const original={version:1,discoveries:[{wordId:fixture.id,language:'es',timestamp:migration-20*DAY}],favorites:[fixture.id],attempts:[0,2,5,8].map((day,i)=>({id:'old-'+i,wordId:fixture.id,language:'es',timestamp:migration-(10-day)*DAY,sessionId:'old-'+i,grade:i<2?'association':'immediate',custom:'dato histórico'})),custom:'conservado'};
 
-async function useFixture(page){
+async function useFixture(page,size=24){
  await page.clock.setFixedTime(new Date(migration+30*DAY));
- const bytes=await sharp({create:{width:24,height:24,channels:3,background:'#773399'}}).webp().toBuffer();
+ const bytes=await sharp({create:{width:size,height:Math.round(size*2/3),channels:3,background:'#773399'}}).webp().toBuffer();
  await page.route('**/catalog/*.json',route=>route.request().url().endsWith('/es.json')?route.fulfill({json:{version:1,entries:[fixture]}}):route.fulfill({status:404,body:''}));
  await page.route('**/images/es-abigarrar.webp',route=>route.fulfill({contentType:'image/webp',body:bytes}));
 }
@@ -40,7 +40,7 @@ async function navigate(page,name){
 async function start(page,direction){
  await navigate(page,'Practicar');
  await page.getByRole('button',{name:'Repasar',exact:true}).click();
- await page.getByLabel('Dirección',{exact:true}).selectOption(direction);
+ await page.getByRole('combobox',{name:'Dirección',exact:true}).selectOption(direction);
  await page.getByRole('button',{name:/Comenzar sesión/}).click();
 }
 const card=page=>page.locator('.flashcard');
@@ -150,4 +150,62 @@ test('export and import use versioned JSON and keep the displaced history recove
  expect(current).toEqual({...replacement,version:2});expect(displaced).toEqual(original);expect(initial).toEqual(original);expect(shadow).toEqual(current);
  await page.reload();await expect(page.getByRole('heading',{name:'Una palabra cada vez.'})).toBeVisible();
  expect((await records(page,['v1']))[0]).toEqual(current);
+});
+
+async function verifyViewer(page,scope,{escape=false}={}){
+ const trigger=scope.getByRole('button',{name:/Ampliar ilustración de/});
+ await expect(trigger).toBeVisible();
+ const before=(await records(page,['v1','v2-last-good','v1-before-migration']));
+ const startScroll=await page.evaluate(()=>window.scrollY);
+ const pages=page.context().pages().length;
+ await trigger.click();
+ const viewer=page.getByRole('dialog',{name:/Imagen ampliada de/});
+ const close=viewer.getByRole('button',{name:'Cerrar imagen ampliada'});
+ await expect(viewer).toBeVisible();await expect(close).toBeFocused();
+ const img=viewer.getByRole('img');
+ await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
+ const metrics=await img.evaluate(el=>{const r=el.getBoundingClientRect();const d=el.closest('dialog').getBoundingClientRect();return {w:r.width,h:r.height,nw:el.naturalWidth,nh:el.naturalHeight,viewport:window.innerWidth,viewportHeight:window.innerHeight,dialogWidth:d.width,dialogHeight:d.height,top:r.top,bottom:r.bottom,fit:getComputedStyle(el).objectFit,mobile:matchMedia('(max-width:767px),(pointer:coarse)').matches};});
+ expect(metrics.fit).toBe('contain');expect(metrics.dialogWidth).toBeCloseTo(metrics.viewport,0);expect(metrics.dialogHeight).toBeCloseTo(metrics.viewportHeight,0);
+ expect(metrics.w).toBeLessThanOrEqual(metrics.viewport+1);expect(metrics.h).toBeLessThanOrEqual(metrics.viewportHeight+1);
+ if(metrics.mobile){expect(metrics.w).toBeCloseTo(metrics.viewport,0);}
+ else{expect(metrics.w).toBeLessThanOrEqual(metrics.nw+1);expect(metrics.h).toBeLessThanOrEqual(metrics.nh+1);if(metrics.nw<metrics.viewport-32&&metrics.nh<metrics.viewportHeight-68){expect(metrics.w).toBeCloseTo(metrics.nw,0);expect(metrics.h).toBeCloseTo(metrics.nh,0);}}
+ // Tab may move within the native dialog or temporarily to browser chrome,
+ // but must never focus background controls.
+ await page.keyboard.press('Tab');
+ expect(await page.evaluate(()=>document.activeElement===document.body||!!document.activeElement?.closest('.association-lightbox'))).toBe(true);
+ if(escape)await page.keyboard.press('Escape');else await close.click();
+ await expect(viewer).toHaveCount(0);await expect(trigger).toBeFocused();
+ expect(page.context().pages().length).toBe(pages);
+ expect(await records(page,['v1','v2-last-good','v1-before-migration'])).toEqual(before);
+ // Focus restoration uses preventScroll; the page stays where it was after
+ // Playwright's automatic scrolling to the trigger.
+ expect(await page.evaluate(()=>document.body.style.overflow)).toBe('');
+ return startScroll;
+}
+
+test('lightbox in library and nested review: size, close, Escape and unchanged history',async({page})=>{
+ const errors=watchErrors(page);await useFixture(page,640);await seed(page,original);
+ await navigate(page,'Vocabulario');const row=page.locator('.word-row');await row.getByText('Ver asociación',{exact:true}).click();
+ await verifyViewer(page,row);
+ await expect(row.locator('details')).toHaveAttribute('open','');
+ await navigate(page,'Revisar');await page.getByRole('button',{name:/Ver ficha y estadísticas de Abigarrar/}).click();
+ const detail=page.locator('.review-modal');
+ await verifyViewer(page,detail,{escape:true});
+ await expect(detail).toBeVisible();await expect(detail.getByRole('heading',{name:'Seguimiento por acepción'})).toBeVisible();
+ await page.keyboard.press('Escape');await expect(detail).toHaveCount(0);
+ expect(errors).toEqual([]);
+});
+
+test('lightbox preserves discovery, review question and reveal state',async({page})=>{
+ await useFixture(page,1536);await page.goto('./');await expect(page.getByRole('heading',{name:'Una palabra cada vez.'})).toBeVisible();
+ await navigate(page,'Practicar');await page.getByRole('button',{name:'Descubrir',exact:true}).click();await page.getByRole('button',{name:/Comenzar sesión/}).click();
+ await verifyViewer(page,card(page));await expect(card(page).getByRole('button',{name:/He visualizado la asociación/})).toBeVisible();
+ await card(page).getByRole('button',{name:/He visualizado la asociación/}).click();await expect(page.getByRole('heading',{name:'¡Buen trabajo!'})).toBeVisible();
+ await expect.poll(async()=>{const [raw]=await records(page,['v1']);return raw?.discoveries.length||0}).toBe(1);
+ await start(page,'meaning-to-word');await expect(card(page).locator('img')).toHaveCount(0);
+ await card(page).getByRole('button',{name:/Necesito una pista/}).click();await verifyViewer(page,card(page));
+ await expect(card(page).getByRole('button',{name:/Evaluar recuerdo/})).toBeVisible();
+ await navigate(page,'Inicio');await start(page,'association-to-word-meaning');
+ await verifyViewer(page,card(page),{escape:true});await expect(card(page).getByRole('button',{name:/Mostrar respuesta/})).toBeVisible();
+ await expect(boxes(page)).toHaveCount(0);
 });

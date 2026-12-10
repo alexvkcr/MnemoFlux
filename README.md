@@ -100,3 +100,7 @@ Estadísticas distingue resultados tradicionales completos, parciales y fallos, 
 ### Validación de la versión 1.1.0
 
 Además de `npm test` y `npm run build`, los workflows ejecutan `npx playwright install --with-deps chromium` y `npm run test:browser` antes de publicar. Los escenarios reproducen la ruta de GitHub Pages y utilizan IndexedDB real con datos aislados; no acceden al historial personal. Consulta [la validación integral](docs/RELEASE_VALIDATION.md).
+
+### Visor de ilustraciones
+
+Toca o pulsa una ilustración en Descubrir, Repasar, Vocabulario o Revisar para ampliarla sin salir de la aplicación. En móvil aprovecha la pantalla disponible sin recortar; en escritorio conserva su resolución original si cabe y reduce proporcionalmente las imágenes mayores. Cierra con la X, Escape o pulsando el fondo. El visor no registra intentos ni modifica el historial.

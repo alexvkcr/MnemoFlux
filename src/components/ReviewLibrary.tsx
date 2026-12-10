@@ -42,7 +42,7 @@ export default function ReviewLibrary({entries,state,languages}:Props){
  const totalDue=items.filter(x=>x.dueAt!==null&&x.dueAt<=now).length;
  useEffect(()=>{
   if(!selectedId)return;
-  const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setSelectedId(null)};
+  const close=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('.association-lightbox[open]'))setSelectedId(null)};
   document.addEventListener('keydown',close);
   return()=>document.removeEventListener('keydown',close);
  },[selectedId]);
