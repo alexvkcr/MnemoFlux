@@ -1,11 +1,28 @@
 export type Language = 'es' | 'en' | 'de' | 'fr' | 'it';
+/** Stable identity: editing or reordering a sense never renames its id. */
+export interface Meaning {
+  id: string;
+  text: string;
+  revision: number;
+}
+export interface MeaningReference {
+  id: string;
+  revision: number;
+}
+export interface MeaningRecall {
+  tested: MeaningReference[];
+  recalledIds: string[];
+  wordRecalled?: boolean;
+}
 export interface VocabEntry {
   id: string;
   language: Language;
   word: string;
   variants?: string[];
   bridge: string;
+  /** Compatibility projection for the current interface; meanings is authoritative. */
   meaning: string;
+  meanings: Meaning[];
   association: string;
   image?: string;
   category?: string;
@@ -24,6 +41,8 @@ export interface Attempt {
   written?: boolean;
   typedCorrect?: boolean;
   repeatInSession?: boolean;
+  /** Absent in legacy attempts; do not infer historical sense coverage. */
+  meaningRecall?: MeaningRecall;
 }
 export interface Discovery {
   wordId: string;
@@ -31,7 +50,7 @@ export interface Discovery {
   timestamp: number;
 }
 export interface LocalState {
-  version: 1;
+  version: 2;
   discoveries: Discovery[];
   attempts: Attempt[];
   favorites: string[];
