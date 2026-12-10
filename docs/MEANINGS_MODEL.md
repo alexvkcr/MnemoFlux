@@ -1,4 +1,4 @@
-# Refactor de acepciones — fases 2–4
+# Refactor de acepciones — fases 2–5
 
 ## Versiones y transición
 
@@ -21,7 +21,7 @@ Antes de actualizar, exportar el progreso desde Ajustes y cerrar las demás pest
 
 ## Pendiente
 
-La fase 3 ha adaptado el procesador de issues y documentado su esquema 2. La fase 5 revisará las divisiones con RAE y otras fuentes y aprobación del propietario. La fase 4 activa los recuadros individuales, el repaso inverso de una sola acepción y el selector de recuerdo parcial. No introduce nuevos significados. Las fases 6 y 7 completarán el algoritmo adaptativo y las estadísticas.
+La fase 3 ha adaptado el procesador de issues y documentado su esquema 2. La fase 5 ha integrado las decisiones editoriales aprobadas por el propietario; los dos catálogos publicados usan el formato nativo v1. Véase [la revisión del catálogo](CATALOG_REVIEW.md). La fase 4 activa los recuadros individuales, el repaso inverso de una sola acepción y el selector de recuerdo parcial. No introduce nuevos significados. Las fases 6 y 7 completarán el algoritmo adaptativo y las estadísticas.
 
 ## Interfaz de fase 4
 
@@ -31,3 +31,7 @@ La fase 3 ha adaptado el procesador de issues y documentado su esquema 2. La fas
 - El intento inverso conserva la única acepción evaluada en `tested` y registra `wordRecalled`; `recalledIds` se deja vacío porque la acepción se mostró, no se evocó. En el sentido directo y asistido se guardan los IDs recordados; en asistido también `wordRecalled`. La revisión de cada acepción queda registrada.
 - Los parciales tradicionales se registran como `partial`, no como aciertos completos. El calendario y el tratamiento de fallos del motor previo se aplican de manera conservadora, con vencimiento al día siguiente y una segunda oportunidad que evalúa todas las acepciones de nuevo. La revisión de criterios de dominio y tolerancia a fallos, prioridad adaptativa y reevaluación por cambios semánticos queda para fase 6. Los indicadores ya existentes distinguen parciales para evitar inflar aciertos; las estadísticas por acepción quedan para fase 7.
 - Un lector anterior a fase 4 no acepta el nuevo grado `partial`. Para revertir después de registrar intentos parciales, conservar el lector actualizado o exportar los datos; no importar una copia antigua para continuar sin comprobar los intentos posteriores.
+
+## Migración editorial de fase 5
+
+Se conserva la identidad provisional de la primera acepción y se incrementa su revisión cuando cambia su texto. Las otras acepciones reciben IDs nuevos y revisión 1. No se altera IndexedDB ni se fabrican evidencias históricas. Para distinguir una división de contenido conocido de una ampliación real, el registro de revisión identifica las diez acepciones nuevas aprobadas. La política de dominio se completará en fase 6. La actualización de la asociación y la imagen de Rabiza queda expresamente aplazada hasta el final del refactor.

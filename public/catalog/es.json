@@ -1,626 +1,1089 @@
-[
-  {
-    "id": "es-abaleo",
-    "word": "Abaleo",
-    "meaning": "(Acción de) limpiar el trigo, la cebada u otros cereales de granzones y paja gruesa mediante una escoba especial llamada abaleo. También, dicha escoba o las plantas duras y espinosas empleadas para fabricarla. Voz desusada.",
-    "language": "es",
-    "bridge": "Haba + león",
-    "association": "Un león se traga un haba gigantesca que le desencaja la mandíbula. Inmediatamente, su cola se transforma en una escoba de ramas duras y espinosas. Comienza a barrer frenéticamente el trigo, separando la paja gruesa y los residuos del grano.",
-    "category": "Vocabulario español",
-    "variants": [
-      "Abalear"
-    ],
-    "image": "images/es-abaleo.webp"
-  },
-  {
-    "id": "es-abigarrar",
-    "word": "Abigarrar",
-    "meaning": "(Acción, efecto o cualidad de) combinar colores de manera poco armoniosa o reunir elementos heterogéneos sin orden ni concierto.",
-    "language": "es",
-    "bridge": "Avión + garra",
-    "association": "Un avión pasa junto a un arcoíris y despliega unas enormes garras metálicas con las que arranca sus franjas de colores. Al sobrevolar una ciudad blanquecina, las garras estrujan y entremezclan los colores, esparciéndolos violentamente sobre los edificios. Los edificios de su trayectoria quedan pintados con manchas estridentes y completamente desordenadas, mientras el resto de la ciudad permanece blanco.",
-    "category": "Vocabulario español",
-    "variants": [
-      "Bigarrado",
-      "Abigarrado",
-      "Abigarramiento"
-    ],
-    "image": "images/es-abigarrar.webp"
-  },
-  {
-    "id": "es-abondo",
-    "language": "es",
-    "word": "Abondo",
-    "variants": [
-      "Abundoso",
-      "Abundamiento"
-    ],
-    "meaning": "(Que existe) (en) gran cantidad.",
-    "bridge": "Abono + oso",
-    "association": "Un oso descubre una gigantesca montaña de abono y se acerca a ella. Comienza a embadurnarse el cuerpo con el fertilizante hasta sumergirse completamente en él. Cuando emerge, empiezan a brotar de su cuerpo cientos de osos que terminan abarrotando todo el bosque.",
-    "category": "Vocabulario español",
-    "image": "images/es-abondo.webp"
-  },
-  {
-    "id": "es-abstruso",
-    "word": "Abstruso",
-    "meaning": "(Cualidad de) aquello que resulta difícil de comprender.",
-    "language": "es",
-    "bridge": "ABS + Avestruz",
-    "association": "Un avestruz culturista se unta aceite con una mano sobre sus enormes y marcados abdominales. Con la otra sostiene un grueso libro de Immanuel Kant titulado Fundamentación de la metafísica de las costumbres. Lleva gafas de lectura y lee con tanta concentración, intentando comprender el texto, que le sale abundante humo por ambas orejas.",
-    "category": "Vocabulario español",
-    "variants": [
-      "Abstrusidad"
-    ],
-    "image": "images/es-abstruso.webp"
-  },
-  {
-    "id": "es-acerico",
-    "language": "es",
-    "word": "Acerico",
-    "variants": [
-      "Acerillo"
-    ],
-    "meaning": "Almohadilla en la que se clavan agujas o alfileres.",
-    "bridge": "Acero + Pico + Grillo",
-    "association": "Un grillo gigantesco golpea con un pico un enorme lingote de acero. De cada picotazo salen disparadas numerosas agujas y alfileres, que el grillo recoge y se va clavando en su propia espalda, utilizándola como alfiletero.",
-    "category": "Vocabulario español",
-    "image": "images/es-acerico.webp"
-  },
-  {
-    "id": "es-acre",
-    "language": "es",
-    "word": "Acre",
-    "variants": [
-      "Acrimonia",
-      "Acritud"
-    ],
-    "meaning": "(Cualidad de lo) áspero al gusto o al olfato, o desabrido en el carácter, las palabras o el trato.",
-    "bridge": "Acróbata + Armónica + Actitud",
-    "association": "Un acróbata realiza un Iron Cross en anillas con papel de lija en la boca. Sopla y produce una melodía como si tocara la armónica. Suelta una de las anillas y permanece inmóvil. Con la mano libre, se introduce el papel de lija por la nariz, lo extrae por la boca y se lo arroja al público. Los espectadores comienzan a abuchearlo, recriminándole su actitud.",
-    "category": "Vocabulario español",
-    "image": "images/es-acre.webp"
-  },
-  {
-    "id": "es-adminiculo",
-    "language": "es",
-    "word": "Adminículo",
-    "variants": [
-      "Adminicular"
-    ],
-    "meaning": "(Utilizar) elementos auxiliares para facilitar algo o aumentar su eficacia. También, objeto que se lleva para utilizar en caso de necesidad.",
-    "bridge": "Admin + Mini + Culo",
-    "association": "Un admin gordo con coleta está comiendo Cheetos delante de un monitor antiguo. Se levanta para montarse en el Mini descapotable que tiene junto a su silla, pero su culo es tan grande que no cabe. Saca un calzador gigante y lo usa para introducir su culo en el coche. Se gira y lo encaja como alerón. Arranca y sale volando.",
-    "category": "Vocabulario español",
-    "image": "images/es-adminiculo.webp"
-  },
-  {
-    "id": "es-adocenar",
-    "language": "es",
-    "word": "Adocenar",
-    "variants": [
-      "Adocenado",
-      "Adocenamiento"
-    ],
-    "meaning": "(Acción y efecto de) (volver) vulgar, mediocre o de escaso mérito. También, incluir a alguien entre personas de calidad inferior.",
-    "bridge": "Dado + Cenador/Senador",
-    "association": "Un senador entra en un cenador y se encuentra con un dado gigante flotando sobre un grupo de gente vulgar que lo observa. El dado cae, rueda hasta el senador y, al golpearlo, lo convierte en uno más del grupo.",
-    "category": "Vocabulario español",
-    "image": "images/es-adocenar.webp"
-  },
-  {
-    "id": "es-adusto",
-    "language": "es",
-    "word": "Adusto",
-    "variants": [
-      "Adustez"
-    ],
-    "meaning": "(Cualidad de ser) quemado, tostado o ardiente; poco tratable, huraño o malhumorado; o seco, severo o desabrido.",
-    "bridge": "Adulto + Busto",
-    "association": "Un adulto muy feliz intenta abrazar un busto de piedra. El busto le da un cabezazo y le escupe fuego. El adulto queda chamuscado y, de mal humor, escupe al busto, frunce el ceño, cruza los brazos y le da la espalda.",
-    "category": "Vocabulario español",
-    "image": "images/es-adusto.webp"
-  },
-  {
-    "id": "es-aedo",
-    "language": "es",
-    "word": "Aedo",
-    "variants": [
-      "Aeda"
-    ],
-    "meaning": "Cantor épico de la antigua Grecia.",
-    "bridge": "Al dedo",
-    "association": "El ciego Homero canta sus poemas épicos con el dedo índice en alto. De repente, se mete el dedo entero en la boca y, al sacarlo, trae una escena diminuta sobre su yema y la muestra al público mientras continúa cantando. Vuelve a chuparse el dedo y esta vez trae a Ulises atado al mástil de su barco.",
-    "category": "Vocabulario español",
-    "image": "images/es-aedo.webp"
-  },
-  {
-    "id": "es-alipori",
-    "language": "es",
-    "word": "Alipori",
-    "meaning": "Vergüenza ajena o bochorno que se siente ante una situación ridícula o embarazosa protagonizada por otra persona.",
-    "bridge": "Alioli + poro",
-    "association": "Un cocinero acaba de preparar una fideuá espectacular. Cuando llega el momento de añadir el alioli, se aprieta un enorme poro de su moflete y empieza a salir alioli directamente sobre la fideuá. Los comensales, muertos de vergüenza ajena (alipori), se levantan y huyen lentamente, intentando disimular mientras se tapan la cara.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-alipori.webp"
-  },
-  {
-    "id": "es-clamide",
-    "language": "es",
-    "word": "Clámide",
-    "meaning": "Capa corta y ligera que usaron los griegos, principalmente para montar a caballo, y que después adoptaron los romanos.",
-    "bridge": "Clan mide",
-    "association": "Un clan mide una tela roja extendida sobre una mesa. Luego esa misma tela se utiliza como capa corta y ligera prendida al hombro de un jinete griego montado a caballo. Esa prenda es la clámide.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-clamide.webp"
-  },
-  {
-    "id": "es-colipoterra",
-    "language": "es",
-    "word": "Colipoterra",
-    "meaning": "Prostituta; voz antigua de germanía.",
-    "bridge": "Coliflor + pote + tierra",
-    "association": "Una prostituta planta los billetes que acaba de cobrar a un cliente en un pote lleno de tierra. De él brota una coliflor gigantesca cuyas hojas son billetes, creciendo tan violentamente que termina haciendo reventar el pote.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-colipoterra.webp"
-  },
-  {
-    "id": "es-fungible",
-    "language": "es",
-    "word": "Fungible",
-    "meaning": "Que se consume con el uso o que puede sustituirse por otro equivalente de la misma especie, calidad y cantidad.",
-    "bridge": "Fungi",
-    "association": "Un coche de Fórmula 1 corre sobre cuatro Fungi gigantescos colocados de lado, con los rabitos apuntando hacia fuera. A toda velocidad, uno de ellos se desgasta brutalmente hasta quedar destrozado y desprender pedazos por toda la pista. El coche entra en boxes y los mecánicos retiran la rueda consumida y la sustituyen por otro Fungi idéntico, que ocupa exactamente su lugar.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-fungible.webp"
-  },
-  {
-    "id": "es-gaban",
-    "language": "es",
-    "word": "Gabán",
-    "bridge": "Gato + pan",
-    "meaning": "Abrigo largo y holgado, generalmente de tela gruesa.",
-    "association": "Un gato se envuelve en una barra de pan gigantesca que se transforma en un abrigo largo hasta los pies.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-gaban.webp"
-  },
-  {
-    "id": "es-galocho",
-    "language": "es",
-    "word": "Galocho",
-    "bridge": "Galo + hacha (casillero 8)",
-    "meaning": "Persona de mala vida; también, dejada o desaliñada.",
-    "association": "Un galo borracho intenta peinarse con un hacha gigantesca. Se arranca mechones de pelo, destroza su ropa y termina durmiendo entre basura, completamente desaliñado.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-galocho.webp"
-  },
-  {
-    "id": "es-gaznapiro",
-    "language": "es",
-    "word": "Gaznápiro",
-    "bridge": "Ganso + vampiro",
-    "meaning": "Persona simplona, torpe o poco espabilada.",
-    "association": "Un ganso vampiro intenta morder a alguien, pero es tan torpe que se clava sus propios colmillos y se cae de cabeza.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-gaznapiro.webp"
-  },
-  {
-    "id": "es-gemebundo",
-    "language": "es",
-    "word": "Gemebundo",
-    "bridge": "Gemir + mundo",
-    "meaning": "Que gime mucho o se lamenta continuamente.",
-    "association": "El mundo entero cobra vida y empieza a gemir profundamente. Sus gemidos se propagan por el espacio en ondas gigantes y hacen temblar a los demás planetas del sistema solar.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-gemebundo.webp"
-  },
-  {
-    "id": "es-gentio",
-    "language": "es",
-    "word": "Gentío",
-    "bridge": "Gente + tío",
-    "meaning": "Gran cantidad de personas reunidas en un lugar.",
-    "association": "Un tío abre su chaqueta y de su interior salen miles de personas que abarrotan toda la calle.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-gentio.webp"
-  },
-  {
-    "id": "es-glugluteo",
-    "language": "es",
-    "word": "Glugluteo",
-    "bridge": "Glue (pegamento) + té",
-    "meaning": "Voz característica del pavo.",
-    "association": "Un pavo reconstruye una taza de té rota utilizando un gigantesco bote de pegamento. Después llena la taza de pegamento y se lo bebe a grandes tragos, haciendo «gluglú, gluglú» e hinchando exageradamente su garganta.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-glugluteo.webp"
-  },
-  {
-    "id": "es-gobernalle",
-    "language": "es",
-    "word": "Gobernalle",
-    "bridge": "Gobernar + llave",
-    "meaning": "Timón de una embarcación.",
-    "association": "Un capitán intenta gobernar su barco girando una llave gigantesca que hace de timón y mueve toda la nave generando una gran ola.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-gobernalle.webp"
-  },
-  {
-    "id": "es-grebas",
-    "language": "es",
-    "word": "Grebas",
-    "bridge": "Grapas",
-    "meaning": "Piezas de una armadura antigua que protegían las piernas.",
-    "association": "Un caballero se coloca dos grapas de oficina gigantes sobre las espinillas, a modo de armadura. Un enemigo descarga un espadazo brutal contra ellas, pero las grapas bloquean la espada y hacen saltar chispas.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-grebas.webp"
-  },
-  {
-    "id": "es-gregario",
-    "language": "es",
-    "word": "Gregario",
-    "bridge": "Gregoria",
-    "meaning": "Que sigue las ideas o iniciativas de otros; en ciclismo, corredor que ayuda a su líder.",
-    "association": "Vicente, el de «¡Ay, Gregoria!», sigue en bicicleta a Gregoria, que va en cabeza. Al llegar a una cuesta casi vertical, la empuja con tanta fuerza que la lanza disparada hacia la meta, mientras él queda exhausto detrás, sin adelantarla jamás.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-gregario.webp"
-  },
-  {
-    "id": "es-hacedero",
-    "language": "es",
-    "word": "Hacedero",
-    "bridge": "Hace + dedo",
-    "meaning": "Que puede hacerse o resulta fácil de realizar.",
-    "association": "En un solar de obras vacío, un obrero saca el dedo corazón insultando a la tierra. Al levantarlo hacia arriba, de ese mismo punto brota un rascacielos entero siguiendo la trayectoria de su dedo, como si levantar edificios fuese para él facilísimo.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-hacedero.webp"
-  },
-  {
-    "id": "es-halito",
-    "language": "es",
-    "word": "Hálito",
-    "bridge": "Alita",
-    "meaning": "Aliento o aire que sale de la boca.",
-    "association": "Una alita de pollo abre la boca, toma una enorme bocanada de aire y sopla con tanta fuerza que lanza por los aires al cocinero.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-halito.webp"
-  },
-  {
-    "id": "es-helminto",
-    "language": "es",
-    "word": "Helminto",
-    "bridge": "El Mentos",
-    "meaning": "Gusano parásito, especialmente del organismo humano.",
-    "association": "Un hombre se traga un Mentos que, al llegar a su barriga, se transforma en un gusano parásito gigantesco. Sale de sus entrañas y se va desplazando como hacen los gusanos.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-helminto.webp"
-  },
-  {
-    "id": "es-henchir",
-    "language": "es",
-    "word": "Henchir",
-    "bridge": "Hinchar + chirla",
-    "meaning": "Llenar o colmar algo por completo.",
-    "association": "Una persona intenta hinchar una chirla soplando entre sus conchas en una playa. La chirla comienza a inflarse desmesuradamente hasta alcanzar un tamaño tan gigantesco que proyecta una inmensa sombra sobre toda la ciudad situada junto al mar.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-henchir.webp"
-  },
-  {
-    "id": "es-hender",
-    "language": "es",
-    "word": "Hender",
-    "bridge": "Hundir + tender",
-    "meaning": "Abrir o rajar un cuerpo sin dividirlo completamente; también, atravesar un fluido.",
-    "association": "Al tender una sábana gigantesca, una espada colosal cae del cielo y, al hundir su filo en la tela, abre una raja descomunal sin llegar a partirla en dos.",
-    "category": "Vocabulario español",
-    "variants": [
-      "Hendir"
-    ],
-    "image": "images/es-hender.webp"
-  },
-  {
-    "id": "es-heptadactil",
-    "language": "es",
-    "word": "Heptadáctil",
-    "bridge": "Hepta (siete) + dátil",
-    "meaning": "Que tiene siete dedos.",
-    "association": "Una persona extiende una mano con siete dedos (hepta significa siete). Cada dedo hace malabares con un dátil, lanzándolo unos centímetros por encima de su punta y volviendo a atraparlo una y otra vez, como si los siete dedos fueran malabaristas independientes.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-heptadactil.webp"
-  },
-  {
-    "id": "es-herboso",
-    "language": "es",
-    "word": "Herboso",
-    "bridge": "Hierba + oso",
-    "meaning": "Cubierto o abundante en hierba.",
-    "association": "Un oso completamente cubierto de hierba camina por un bosque totalmente seco. A medida que avanza, va brotando hierba verde detrás de él, cubriendo todo el suelo por donde pasa.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-herboso.webp"
-  },
-  {
-    "id": "es-herrete",
-    "language": "es",
-    "word": "Herrete",
-    "bridge": "Herrero + té",
-    "meaning": "Remate, generalmente metálico, colocado en los extremos de cordones o cintas para facilitar su introducción en los ojales.",
-    "association": "Un herrero derrama su té hirviendo sobre la punta de un cordón y esta se transforma en un tubo metálico tres veces más grueso que revienta los ojales de su zapato.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-herrete.webp"
-  },
-  {
-    "id": "es-hidrocele",
-    "language": "es",
-    "word": "Hidrocele",
-    "bridge": "Hidro (agua) + celo",
-    "meaning": "Acumulación anormal de líquido seroso, especialmente alrededor de un testículo.",
-    "association": "Un hombre se baja los pantalones y descubre que su escroto se ha vuelto transparente y se está hinchando como un enorme globo lleno de agua alrededor de un testículo. Intenta desesperadamente cerrarlo con cinta de celo.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-hidrocele.webp"
-  },
-  {
-    "id": "es-hiperonimo",
-    "language": "es",
-    "word": "Hiperónimo",
-    "bridge": "Híper",
-    "meaning": "Palabra que designa una categoría general que incluye otras palabras más específicas.",
-    "association": "En un hipermercado gigantesco, un empleado lanza frutas de una en una con una catapulta hacia una cesta descomunal. En la trayectoria vuelan una manzana, un plátano, una pera y una naranja, cada una en un punto distinto, hasta quedar todas agrupadas en la cesta.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-hiperonimo.webp"
-  },
-  {
-    "id": "es-hiponimo",
-    "language": "es",
-    "word": "Hipónimo",
-    "bridge": "Hipo + niño",
-    "meaning": "Palabra específica incluida en una categoría más general.",
-    "association": "Un hipopótamo sufre un ataque de hipo descomunal y escupe violentamente a un niño diminuto, que sale disparado por los aires y aterriza en medio de una multitud gigantesca de personas de todas las edades. El niño queda rodeado por ellas: es un tipo específico dentro del grupo general de personas.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-hiponimo.webp"
-  },
-  {
-    "id": "es-hirsuto",
-    "language": "es",
-    "word": "Hirsuto",
-    "bridge": "Ir + susto",
-    "meaning": "Dicho del pelo: áspero, duro o erizado; dicho de una persona: de pelo abundante y desordenado.",
-    "association": "Un hombre decide ir a dar un susto a su amigo, pero este lo sorprende con un grito. Del susto, al hombre le crece instantáneamente una melena descomunal y desordenada, tan erizada y rígida que sus mechones perforan el techo.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-hirsuto.webp"
-  },
-  {
-    "id": "es-hisopo",
-    "language": "es",
-    "word": "Hisopo",
-    "bridge": "Y sopa → Mi sopa",
-    "meaning": "Planta aromática; también, utensilio utilizado para rociar agua bendita.",
-    "association": "En una iglesia llena de gente, un cura coge una enorme planta aromática, la mete en un plato gigante de sopa que tiene sobre el altar y empieza a rociar a todos los fieles con las gotas que caen de la planta, como si estuviera bendiciéndolos. Mientras los salpica por toda la iglesia, les grita una y otra vez: «¡Mi sopa! ¡Mi sopa!».",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-hisopo.webp"
-  },
-  {
-    "id": "es-holonimo",
-    "language": "es",
-    "word": "Holónimo",
-    "bridge": "Holo → holograma, Nimo → mimo",
-    "meaning": "Palabra que designa un todo respecto de las palabras que nombran sus partes.",
-    "association": "Un mimo empuja con todas sus fuerzas una enorme pared holográfica de ladrillos, proyectada por un proyector situado en el suelo, pero no consigue moverla. Cuando deja de empujar, la pared desaparece y aparece un gigantesco castillo construido con paredes de esos mismos ladrillos. El mimo intenta empujar el castillo, pero tampoco consigue moverlo.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-holonimo.webp"
-  },
-  {
-    "id": "es-horadar",
-    "language": "es",
-    "word": "Horadar",
-    "bridge": "Hora + dar",
-    "meaning": "Perforar o agujerear algo atravesándolo de parte a parte.",
-    "association": "Estás viendo el Big Ben desde el puente y descubres que, en lugar de agujas, tiene un gigantesco berbiquí con tres manivelas que giran a distintas velocidades, perforando el propio reloj. La de las horas apenas ha penetrado, la de los minutos va por la mitad y la de los segundos está a punto de atravesarlo completamente. Al pie de la torre se acumula una montaña de escombros, mientras otros fragmentos siguen cayendo por el aire.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-horadar.webp"
-  },
-  {
-    "id": "es-hornacina",
-    "language": "es",
-    "word": "Hornacina",
-    "bridge": "Horno + China",
-    "meaning": "Hueco practicado en una pared para colocar una estatua, imagen u objeto decorativo.",
-    "association": "Un horno escupe a un guerrero de terracota de China, que se desliza de pie a toda velocidad, sin articular las piernas, hasta encajar de golpe en un hueco de la pared. Allí se queda completamente inmóvil, expuesto como una estatua.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-hornacina.webp"
-  },
-  {
-    "id": "es-hostigar",
-    "language": "es",
-    "word": "Hostigar",
-    "bridge": "Hostia + garra",
-    "meaning": "Acosar, perseguir o molestar insistentemente a alguien.",
-    "association": "Una hostia gigantesca con una cruz grabada desarrolla unas garras enormes y persigue a un hombre sin descanso, tirándole de la ropa una y otra vez por mucho que intente escapar.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-hostigar.webp"
-  },
-  {
-    "id": "es-idiosincrasia",
-    "language": "es",
-    "word": "Idiosincrasia",
-    "bridge": "Idiota + sin gracia",
-    "meaning": "Conjunto de rasgos, carácter y comportamientos propios que distinguen a una persona o colectividad.",
-    "association": "Un payaso idiota y sin gracia entra en un velatorio haciendo el pino y acaba cayéndose encima del ataúd. Se pone rojo de vergüenza y se sienta entre los asistentes. Poco a poco, su nariz de payaso, su peluca y su maquillaje desaparecen, su disfraz se transforma en un traje de luto y su expresión se vuelve solemne, hasta que resulta indistinguible del resto de los asistentes.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-idiosincrasia.webp"
-  },
-  {
-    "id": "es-ignoto",
-    "language": "es",
-    "word": "Ignoto",
-    "bridge": "Ignacio → Nacho + moto",
-    "meaning": "Desconocido, no descubierto o no explorado.",
-    "association": "Visto desde arriba, como en Age of Empires, un nacho gigantesco conduce una moto por un mapa. Se adentra en una zona desconocida, cubierta por una neblina negra, que va desapareciendo a medida que avanza y descubre el terreno.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-ignoto.webp"
-  },
-  {
-    "id": "es-impasse",
-    "language": "es",
-    "word": "Impasse",
-    "bridge": "Sin pase",
-    "meaning": "Situación de estancamiento o difícil solución; también, compás de espera.",
-    "association": "Un compás gigantesco juega al fútbol en un estadio abarrotado. Con el balón entre sus patas y sus diez compañeros formando un círculo a su alrededor, gira desesperadamente sobre sí mismo, con los ojos desorbitados y sudando a mares, incapaz de decidir a quién pasarle el balón. Todos permanecen esperando, pero el compás sigue sin pase.",
-    "category": "Vocabulario español",
-    "variants": [
-      "Impase",
-      "Impás"
-    ],
-    "image": "images/es-impasse.webp"
-  },
-  {
-    "id": "es-impeler",
-    "language": "es",
-    "word": "Impeler",
-    "bridge": "Imán + Pelé",
-    "meaning": "Empujar o impulsar algo o a alguien para producir movimiento; también, estimular a actuar.",
-    "association": "Un imán gigantesco flota detrás de Pelé y, en lugar de atraerlo, lo empuja sin llegar a tocarlo, obligándolo a correr a una velocidad descomunal por el campo de fútbol, sin que pueda detenerse.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-impeler.webp"
-  },
-  {
-    "id": "es-imprecar",
-    "language": "es",
-    "word": "Imprecar",
-    "bridge": "Impresora + cara",
-    "meaning": "Proferir maldiciones expresando el deseo de que alguien sufra algún mal.",
-    "association": "Una impresora empieza a imprimir caras gigantes que, nada más salir del papel, cobran vida y gritan furiosamente a quienes tienen delante: «¡Ojalá te parta un rayo!», «¡Ojalá te caiga una maceta en la cabeza!».",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-imprecar.webp"
-  },
-  {
-    "id": "es-in-illo-tempore",
-    "language": "es",
-    "word": "In illo tempore",
-    "bridge": "En hilo + temporal",
-    "meaning": "Expresión latina que significa «en aquel tiempo», generalmente referido a un pasado remoto.",
-    "association": "En medio de una ciudad futurista hay un enorme castillo completamente tejido en hilo rojo. Un temporal huracanado tira de un cabo suelto y lo desteje a toda velocidad hasta hacerlo desaparecer. En el solar que ocupaba aparecen mamuts y cazadores prehistóricos, como si ese lugar hubiera retrocedido miles de años, mientras la ciudad permanece intacta.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-in-illo-tempore.webp"
-  },
-  {
-    "id": "es-incolume",
-    "language": "es",
-    "word": "Incólume",
-    "bridge": "En columna",
-    "meaning": "Que permanece sin daño o lesión después de un peligro.",
-    "association": "Un hombre descansa en una tumbona sobre una gigantesca columna. De repente, un terremoto devastador derriba todos los edificios y hace caer la columna con él encima. La tumbona queda completamente destrozada contra el suelo, pero el hombre se levanta tranquilamente de entre los escombros sin un solo rasguño.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-incolume.webp"
-  },
-  {
-    "id": "es-infausto",
-    "language": "es",
-    "word": "Infausto",
-    "bridge": "Infarto + susto",
-    "meaning": "Desgraciado, funesto o que anuncia o produce desdichas.",
-    "association": "Durante una boda, justo cuando los novios se disponen a cortar la tarta, un fantasma gigantesco sale violentamente de su interior. El novio sufre un infarto del susto y cae muerto al suelo. La novia, arrodillada junto a él, llora desconsoladamente en el que iba a ser el día más feliz de su vida.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-infausto.webp"
-  },
-  {
-    "id": "es-innumero",
-    "language": "es",
-    "word": "Innúmero",
-    "bridge": "Un número",
-    "meaning": "Incontable o tan abundante que no puede reducirse a un número determinado.",
-    "association": "Un número escrito con tiza en una pizarra comienza a moverse por su superficie y se divide en cientos de números. Un profesor intenta contarlos señalándolos con el dedo, pero cada número que toca se divide inmediatamente en cientos más. Los números se vuelven cada vez más pequeños y abarrotan toda la pizarra, mientras el profesor se desespera al comprobar que nunca podrá terminar de contarlos.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-innumero.webp"
-  },
-  {
-    "id": "es-inulto",
-    "language": "es",
-    "word": "Inulto",
-    "bridge": "Insulto + Inculto",
-    "meaning": "No vengado; también, no castigado o impune.",
-    "association": "Un inculto entra en un juzgado leyendo un libro al revés, insulta al juez y le da una bofetada. El juez, enfurecido, levanta su mazo para condenarlo, pero cada vez que intenta golpear la mesa, el mazo cobra vida, gira violentamente y le golpea en su propia cabeza. El inculto se marcha entre carcajadas, mientras el juez continúa golpeándose desesperadamente.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-inulto.webp"
-  },
-  {
-    "id": "es-iza",
-    "language": "es",
-    "word": "Iza",
-    "bridge": "Izar",
-    "meaning": "Prostituta; voz antigua de germanía.",
-    "association": "Una prostituta recibe un fajo de billetes de un cliente frente a un burdel. A continuación, tira de la cuerda de un mástil y comienza a izar el burdel entero como si fuera una bandera. El edificio se arranca del suelo y queda ondeando en lo alto del mástil.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-iza.webp"
-  },
-  {
-    "id": "es-liminal",
-    "language": "es",
-    "word": "Liminal",
-    "meaning": "Que se encuentra en el umbral o en una fase de transición entre dos estados.",
-    "bridge": "Lima + nalga",
-    "association": "Un hombre con nalgas descomunales sujeta entre ellas una lima verde gigantesca. Intenta atravesar el umbral de una puerta, pero sus nalgas quedan totalmente encajadas contra ambos lados del marco. Se agarra a la madera y patalea desesperadamente sin lograr cruzar.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-liminal.webp"
-  },
-  {
-    "id": "es-obsecuente",
-    "language": "es",
-    "word": "Obsecuente",
-    "meaning": "Excesivamente complaciente o sumiso con alguien.",
-    "bridge": "Obsequio + «cuente conmigo»",
-    "association": "Un jefe altivo contempla una enorme caja de regalo roja con un lazo dorado. Al abrirse, sale de ella un hombre que se arrodilla ante él, baja sumisamente la cabeza y, con una mano, le ofrece hasta un bebé como obsequio, dispuesto a obedecer cualquier orden.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-obsecuente.webp"
-  },
-  {
-    "id": "es-rabiza",
-    "language": "es",
-    "word": "Rabiza",
-    "meaning": "Ramera muy despreciable; voz de germanía.",
-    "bridge": "Rabia + rabino + zapato",
-    "association": "Un rabino le da dinero a una prostituta. Cuando él ya se aleja, ella intenta robarle también los zapatos. El rabino cae de bruces, se infla de rabia y sus piernas se alargan como las de Elastigirl. Con un pie descalzo la iza por los aires y con el otro le arranca los zapatos de un tirón, fulminándola con una mirada de absoluto desprecio.",
-    "category": "Vocabulario español",
-    "variants": [],
-    "image": "images/es-rabiza.webp"
-  }
-]
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "es-abaleo",
+      "word": "Abaleo",
+      "language": "es",
+      "bridge": "Haba + león",
+      "association": "Un león se traga un haba gigantesca que le desencaja la mandíbula. Inmediatamente, su cola se transforma en una escoba de ramas duras y espinosas. Comienza a barrer frenéticamente el trigo, separando la paja gruesa y los residuos del grano.",
+      "category": "Vocabulario español",
+      "variants": [
+        "Abalear"
+      ],
+      "image": "images/es-abaleo.webp",
+      "meanings": [
+        {
+          "id": "es-abaleo-1",
+          "text": "(Acción de) limpiar los cereales de granzones y paja gruesa mediante una escoba especial. Voz desusada.",
+          "revision": 2
+        },
+        {
+          "id": "es-abaleo-2",
+          "text": "Escoba utilizada para realizar dicha limpieza. Voz desusada.",
+          "revision": 1
+        },
+        {
+          "id": "es-abaleo-3",
+          "text": "Plantas duras y espinosas empleadas para fabricar dichas escobas. Voz desusada.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-abigarrar",
+      "word": "Abigarrar",
+      "language": "es",
+      "bridge": "Avión + garra",
+      "association": "Un avión pasa junto a un arcoíris y despliega unas enormes garras metálicas con las que arranca sus franjas de colores. Al sobrevolar una ciudad blanquecina, las garras estrujan y entremezclan los colores, esparciéndolos violentamente sobre los edificios. Los edificios de su trayectoria quedan pintados con manchas estridentes y completamente desordenadas, mientras el resto de la ciudad permanece blanco.",
+      "category": "Vocabulario español",
+      "variants": [
+        "Bigarrado",
+        "Abigarrado",
+        "Abigarramiento"
+      ],
+      "image": "images/es-abigarrar.webp",
+      "meanings": [
+        {
+          "id": "es-abigarrar-1",
+          "text": "(Acción, efecto o cualidad de) combinar colores de manera poco armoniosa.",
+          "revision": 2
+        },
+        {
+          "id": "es-abigarrar-2",
+          "text": "(Acción, efecto o cualidad de) reunir elementos heterogéneos sin orden ni concierto.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-abondo",
+      "language": "es",
+      "word": "Abondo",
+      "variants": [
+        "Abundoso",
+        "Abundamiento"
+      ],
+      "bridge": "Abono + oso",
+      "association": "Un oso descubre una gigantesca montaña de abono y se acerca a ella. Comienza a embadurnarse el cuerpo con el fertilizante hasta sumergirse completamente en él. Cuando emerge, empiezan a brotar de su cuerpo cientos de osos que terminan abarrotando todo el bosque.",
+      "category": "Vocabulario español",
+      "image": "images/es-abondo.webp",
+      "meanings": [
+        {
+          "id": "es-abondo-1",
+          "text": "(Que existe) (en) gran cantidad.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-abstruso",
+      "word": "Abstruso",
+      "language": "es",
+      "bridge": "ABS + Avestruz",
+      "association": "Un avestruz culturista se unta aceite con una mano sobre sus enormes y marcados abdominales. Con la otra sostiene un grueso libro de Immanuel Kant titulado Fundamentación de la metafísica de las costumbres. Lleva gafas de lectura y lee con tanta concentración, intentando comprender el texto, que le sale abundante humo por ambas orejas.",
+      "category": "Vocabulario español",
+      "variants": [
+        "Abstrusidad"
+      ],
+      "image": "images/es-abstruso.webp",
+      "meanings": [
+        {
+          "id": "es-abstruso-1",
+          "text": "(Cualidad de) aquello que resulta difícil de comprender.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-acerico",
+      "language": "es",
+      "word": "Acerico",
+      "variants": [
+        "Acerillo"
+      ],
+      "bridge": "Acero + Pico + Grillo",
+      "association": "Un grillo gigantesco golpea con un pico un enorme lingote de acero. De cada picotazo salen disparadas numerosas agujas y alfileres, que el grillo recoge y se va clavando en su propia espalda, utilizándola como alfiletero.",
+      "category": "Vocabulario español",
+      "image": "images/es-acerico.webp",
+      "meanings": [
+        {
+          "id": "es-acerico-1",
+          "text": "Almohadilla en la que se clavan agujas o alfileres.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-acre",
+      "language": "es",
+      "word": "Acre",
+      "variants": [
+        "Acrimonia",
+        "Acritud"
+      ],
+      "bridge": "Acróbata + Armónica + Actitud",
+      "association": "Un acróbata realiza un Iron Cross en anillas con papel de lija en la boca. Sopla y produce una melodía como si tocara la armónica. Suelta una de las anillas y permanece inmóvil. Con la mano libre, se introduce el papel de lija por la nariz, lo extrae por la boca y se lo arroja al público. Los espectadores comienzan a abuchearlo, recriminándole su actitud.",
+      "category": "Vocabulario español",
+      "image": "images/es-acre.webp",
+      "meanings": [
+        {
+          "id": "es-acre-1",
+          "text": "(Cualidad de lo) áspero y picante al gusto o al olfato.",
+          "revision": 2
+        },
+        {
+          "id": "es-acre-2",
+          "text": "(Cualidad de lo) áspero o desabrido en el carácter, las palabras o el trato.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-adminiculo",
+      "language": "es",
+      "word": "Adminículo",
+      "variants": [
+        "Adminicular"
+      ],
+      "bridge": "Admin + Mini + Culo",
+      "association": "Un admin gordo con coleta está comiendo Cheetos delante de un monitor antiguo. Se levanta para montarse en el Mini descapotable que tiene junto a su silla, pero su culo es tan grande que no cabe. Saca un calzador gigante y lo usa para introducir su culo en el coche. Se gira y lo encaja como alerón. Arranca y sale volando.",
+      "category": "Vocabulario español",
+      "image": "images/es-adminiculo.webp",
+      "meanings": [
+        {
+          "id": "es-adminiculo-1",
+          "text": "(Utilizar) elementos auxiliares para facilitar algo o aumentar su eficacia.",
+          "revision": 2
+        },
+        {
+          "id": "es-adminiculo-2",
+          "text": "Objeto que se lleva consigo por si resulta necesario utilizarlo.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-adocenar",
+      "language": "es",
+      "word": "Adocenar",
+      "variants": [
+        "Adocenado",
+        "Adocenamiento"
+      ],
+      "bridge": "Dado + Cenador/Senador",
+      "association": "Un senador entra en un cenador y se encuentra con un dado gigante flotando sobre un grupo de gente vulgar que lo observa. El dado cae, rueda hasta el senador y, al golpearlo, lo convierte en uno más del grupo.",
+      "category": "Vocabulario español",
+      "image": "images/es-adocenar.webp",
+      "meanings": [
+        {
+          "id": "es-adocenar-1",
+          "text": "(Acción y efecto de) (volver) vulgar, mediocre o de escaso mérito.",
+          "revision": 2
+        },
+        {
+          "id": "es-adocenar-2",
+          "text": "Incluir a alguien entre personas de calidad inferior.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-adusto",
+      "language": "es",
+      "word": "Adusto",
+      "variants": [
+        "Adustez"
+      ],
+      "bridge": "Adulto + Busto",
+      "association": "Un adulto muy feliz intenta abrazar un busto de piedra. El busto le da un cabezazo y le escupe fuego. El adulto queda chamuscado y, de mal humor, escupe al busto, frunce el ceño, cruza los brazos y le da la espalda.",
+      "category": "Vocabulario español",
+      "image": "images/es-adusto.webp",
+      "meanings": [
+        {
+          "id": "es-adusto-1",
+          "text": "(Cualidad de ser) quemado, tostado o ardiente.",
+          "revision": 2
+        },
+        {
+          "id": "es-adusto-2",
+          "text": "(Cualidad de ser) poco tratable, huraño o malhumorado.",
+          "revision": 1
+        },
+        {
+          "id": "es-adusto-3",
+          "text": "(Cualidad de ser) seco, severo o desabrido.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-aedo",
+      "language": "es",
+      "word": "Aedo",
+      "variants": [
+        "Aeda"
+      ],
+      "bridge": "Al dedo",
+      "association": "El ciego Homero canta sus poemas épicos con el dedo índice en alto. De repente, se mete el dedo entero en la boca y, al sacarlo, trae una escena diminuta sobre su yema y la muestra al público mientras continúa cantando. Vuelve a chuparse el dedo y esta vez trae a Ulises atado al mástil de su barco.",
+      "category": "Vocabulario español",
+      "image": "images/es-aedo.webp",
+      "meanings": [
+        {
+          "id": "es-aedo-1",
+          "text": "Cantor épico de la antigua Grecia.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-alipori",
+      "language": "es",
+      "word": "Alipori",
+      "bridge": "Alioli + poro",
+      "association": "Un cocinero acaba de preparar una fideuá espectacular. Cuando llega el momento de añadir el alioli, se aprieta un enorme poro de su moflete y empieza a salir alioli directamente sobre la fideuá. Los comensales, muertos de vergüenza ajena (alipori), se levantan y huyen lentamente, intentando disimular mientras se tapan la cara.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-alipori.webp",
+      "meanings": [
+        {
+          "id": "es-alipori-1",
+          "text": "Vergüenza ajena o bochorno que se siente ante una situación ridícula o embarazosa protagonizada por otra persona.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-clamide",
+      "language": "es",
+      "word": "Clámide",
+      "bridge": "Clan mide",
+      "association": "Un clan mide una tela roja extendida sobre una mesa. Luego esa misma tela se utiliza como capa corta y ligera prendida al hombro de un jinete griego montado a caballo. Esa prenda es la clámide.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-clamide.webp",
+      "meanings": [
+        {
+          "id": "es-clamide-1",
+          "text": "Capa corta y ligera que usaron los griegos, principalmente para montar a caballo, y que después adoptaron los romanos.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-colipoterra",
+      "language": "es",
+      "word": "Colipoterra",
+      "bridge": "Coliflor + pote + tierra",
+      "association": "Una prostituta planta los billetes que acaba de cobrar a un cliente en un pote lleno de tierra. De él brota una coliflor gigantesca cuyas hojas son billetes, creciendo tan violentamente que termina haciendo reventar el pote.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-colipoterra.webp",
+      "meanings": [
+        {
+          "id": "es-colipoterra-1",
+          "text": "Prostituta; voz antigua de germanía.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-fungible",
+      "language": "es",
+      "word": "Fungible",
+      "bridge": "Fungi",
+      "association": "Un coche de Fórmula 1 corre sobre cuatro Fungi gigantescos colocados de lado, con los rabitos apuntando hacia fuera. A toda velocidad, uno de ellos se desgasta brutalmente hasta quedar destrozado y desprender pedazos por toda la pista. El coche entra en boxes y los mecánicos retiran la rueda consumida y la sustituyen por otro Fungi idéntico, que ocupa exactamente su lugar.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-fungible.webp",
+      "meanings": [
+        {
+          "id": "es-fungible-1",
+          "text": "Que se consume con el uso.",
+          "revision": 2
+        },
+        {
+          "id": "es-fungible-2",
+          "text": "Que puede sustituirse por otro equivalente de la misma especie, calidad y cantidad.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-gaban",
+      "language": "es",
+      "word": "Gabán",
+      "bridge": "Gato + pan",
+      "association": "Un gato se envuelve en una barra de pan gigantesca que se transforma en un abrigo largo hasta los pies.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-gaban.webp",
+      "meanings": [
+        {
+          "id": "es-gaban-1",
+          "text": "Abrigo largo y holgado, generalmente de tela gruesa.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-galocho",
+      "language": "es",
+      "word": "Galocho",
+      "bridge": "Galo + hacha (casillero 8)",
+      "association": "Un galo borracho intenta peinarse con un hacha gigantesca. Se arranca mechones de pelo, destroza su ropa y termina durmiendo entre basura, completamente desaliñado.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-galocho.webp",
+      "meanings": [
+        {
+          "id": "es-galocho-1",
+          "text": "Persona que lleva una vida desordenada o de malas costumbres.",
+          "revision": 2
+        },
+        {
+          "id": "es-galocho-2",
+          "text": "Persona dejada, descuidada o desaliñada.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-gaznapiro",
+      "language": "es",
+      "word": "Gaznápiro",
+      "bridge": "Ganso + vampiro",
+      "association": "Un ganso vampiro intenta morder a alguien, pero es tan torpe que se clava sus propios colmillos y se cae de cabeza.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-gaznapiro.webp",
+      "meanings": [
+        {
+          "id": "es-gaznapiro-1",
+          "text": "Persona simplona, torpe o poco espabilada.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-gemebundo",
+      "language": "es",
+      "word": "Gemebundo",
+      "bridge": "Gemir + mundo",
+      "association": "El mundo entero cobra vida y empieza a gemir profundamente. Sus gemidos se propagan por el espacio en ondas gigantes y hacen temblar a los demás planetas del sistema solar.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-gemebundo.webp",
+      "meanings": [
+        {
+          "id": "es-gemebundo-1",
+          "text": "Que gime mucho o se lamenta continuamente.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-gentio",
+      "language": "es",
+      "word": "Gentío",
+      "bridge": "Gente + tío",
+      "association": "Un tío abre su chaqueta y de su interior salen miles de personas que abarrotan toda la calle.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-gentio.webp",
+      "meanings": [
+        {
+          "id": "es-gentio-1",
+          "text": "Gran cantidad de personas reunidas en un lugar.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-glugluteo",
+      "language": "es",
+      "word": "Glugluteo",
+      "bridge": "Glue (pegamento) + té",
+      "association": "Un pavo reconstruye una taza de té rota utilizando un gigantesco bote de pegamento. Después llena la taza de pegamento y se lo bebe a grandes tragos, haciendo «gluglú, gluglú» e hinchando exageradamente su garganta.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-glugluteo.webp",
+      "meanings": [
+        {
+          "id": "es-glugluteo-1",
+          "text": "Voz característica del pavo.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-gobernalle",
+      "language": "es",
+      "word": "Gobernalle",
+      "bridge": "Gobernar + llave",
+      "association": "Un capitán intenta gobernar su barco girando una llave gigantesca que hace de timón y mueve toda la nave generando una gran ola.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-gobernalle.webp",
+      "meanings": [
+        {
+          "id": "es-gobernalle-1",
+          "text": "Timón de una embarcación.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-grebas",
+      "language": "es",
+      "word": "Grebas",
+      "bridge": "Grapas",
+      "association": "Un caballero se coloca dos grapas de oficina gigantes sobre las espinillas, a modo de armadura. Un enemigo descarga un espadazo brutal contra ellas, pero las grapas bloquean la espada y hacen saltar chispas.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-grebas.webp",
+      "meanings": [
+        {
+          "id": "es-grebas-1",
+          "text": "Piezas de una armadura antigua que protegían las piernas.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-gregario",
+      "language": "es",
+      "word": "Gregario",
+      "bridge": "Gregoria",
+      "association": "Vicente, el de «¡Ay, Gregoria!», sigue en bicicleta a Gregoria, que va en cabeza. Al llegar a una cuesta casi vertical, la empuja con tanta fuerza que la lanza disparada hacia la meta, mientras él queda exhausto detrás, sin adelantarla jamás.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-gregario.webp",
+      "meanings": [
+        {
+          "id": "es-gregario-1",
+          "text": "Persona que sigue las ideas o iniciativas ajenas sin criterio propio.",
+          "revision": 2
+        },
+        {
+          "id": "es-gregario-2",
+          "text": "Ciclista encargado de ayudar al líder de su equipo.",
+          "revision": 1
+        },
+        {
+          "id": "es-gregario-3",
+          "text": "Animal que vive habitualmente en grupo, rebaño o manada.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-hacedero",
+      "language": "es",
+      "word": "Hacedero",
+      "bridge": "Hace + dedo",
+      "association": "En un solar de obras vacío, un obrero saca el dedo corazón insultando a la tierra. Al levantarlo hacia arriba, de ese mismo punto brota un rascacielos entero siguiendo la trayectoria de su dedo, como si levantar edificios fuese para él facilísimo.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-hacedero.webp",
+      "meanings": [
+        {
+          "id": "es-hacedero-1",
+          "text": "Que puede hacerse o resulta fácil de realizar.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-halito",
+      "language": "es",
+      "word": "Hálito",
+      "bridge": "Alita",
+      "association": "Una alita de pollo abre la boca, toma una enorme bocanada de aire y sopla con tanta fuerza que lanza por los aires al cocinero.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-halito.webp",
+      "meanings": [
+        {
+          "id": "es-halito-1",
+          "text": "Aliento o aire que sale de la boca.",
+          "revision": 1
+        },
+        {
+          "id": "es-halito-2",
+          "text": "Vapor o emanación que desprende algo.",
+          "revision": 1
+        },
+        {
+          "id": "es-halito-3",
+          "text": "Soplo suave y apacible de aire.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-helminto",
+      "language": "es",
+      "word": "Helminto",
+      "bridge": "El Mentos",
+      "association": "Un hombre se traga un Mentos que, al llegar a su barriga, se transforma en un gusano parásito gigantesco. Sale de sus entrañas y se va desplazando como hacen los gusanos.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-helminto.webp",
+      "meanings": [
+        {
+          "id": "es-helminto-1",
+          "text": "Gusano parásito, especialmente del organismo humano.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-henchir",
+      "language": "es",
+      "word": "Henchir",
+      "bridge": "Hinchar + chirla",
+      "association": "Una persona intenta hinchar una chirla soplando entre sus conchas en una playa. La chirla comienza a inflarse desmesuradamente hasta alcanzar un tamaño tan gigantesco que proyecta una inmensa sombra sobre toda la ciudad situada junto al mar.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-henchir.webp",
+      "meanings": [
+        {
+          "id": "es-henchir-1",
+          "text": "Llenar o colmar algo por completo.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-hender",
+      "language": "es",
+      "word": "Hender",
+      "bridge": "Hundir + tender",
+      "association": "Al tender una sábana gigantesca, una espada colosal cae del cielo y, al hundir su filo en la tela, abre una raja descomunal sin llegar a partirla en dos.",
+      "category": "Vocabulario español",
+      "variants": [
+        "Hendir"
+      ],
+      "image": "images/es-hender.webp",
+      "meanings": [
+        {
+          "id": "es-hender-1",
+          "text": "Abrir o rajar un cuerpo sólido sin dividirlo completamente.",
+          "revision": 2
+        },
+        {
+          "id": "es-hender-2",
+          "text": "Atravesar o cortar un fluido.",
+          "revision": 1
+        },
+        {
+          "id": "es-hender-3",
+          "text": "Abrirse paso entre una multitud o un conjunto de obstáculos.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-heptadactil",
+      "language": "es",
+      "word": "Heptadáctil",
+      "bridge": "Hepta (siete) + dátil",
+      "association": "Una persona extiende una mano con siete dedos (hepta significa siete). Cada dedo hace malabares con un dátil, lanzándolo unos centímetros por encima de su punta y volviendo a atraparlo una y otra vez, como si los siete dedos fueran malabaristas independientes.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-heptadactil.webp",
+      "meanings": [
+        {
+          "id": "es-heptadactil-1",
+          "text": "Que tiene siete dedos.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-herboso",
+      "language": "es",
+      "word": "Herboso",
+      "bridge": "Hierba + oso",
+      "association": "Un oso completamente cubierto de hierba camina por un bosque totalmente seco. A medida que avanza, va brotando hierba verde detrás de él, cubriendo todo el suelo por donde pasa.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-herboso.webp",
+      "meanings": [
+        {
+          "id": "es-herboso-1",
+          "text": "Cubierto o abundante en hierba.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-herrete",
+      "language": "es",
+      "word": "Herrete",
+      "bridge": "Herrero + té",
+      "association": "Un herrero derrama su té hirviendo sobre la punta de un cordón y esta se transforma en un tubo metálico tres veces más grueso que revienta los ojales de su zapato.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-herrete.webp",
+      "meanings": [
+        {
+          "id": "es-herrete-1",
+          "text": "Remate, generalmente metálico, colocado en los extremos de cordones o cintas para facilitar su introducción en los ojales.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-hidrocele",
+      "language": "es",
+      "word": "Hidrocele",
+      "bridge": "Hidro (agua) + celo",
+      "association": "Un hombre se baja los pantalones y descubre que su escroto se ha vuelto transparente y se está hinchando como un enorme globo lleno de agua alrededor de un testículo. Intenta desesperadamente cerrarlo con cinta de celo.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-hidrocele.webp",
+      "meanings": [
+        {
+          "id": "es-hidrocele-1",
+          "text": "Acumulación anormal de líquido seroso, especialmente alrededor de un testículo.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-hiperonimo",
+      "language": "es",
+      "word": "Hiperónimo",
+      "bridge": "Híper",
+      "association": "En un hipermercado gigantesco, un empleado lanza frutas de una en una con una catapulta hacia una cesta descomunal. En la trayectoria vuelan una manzana, un plátano, una pera y una naranja, cada una en un punto distinto, hasta quedar todas agrupadas en la cesta.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-hiperonimo.webp",
+      "meanings": [
+        {
+          "id": "es-hiperonimo-1",
+          "text": "Palabra que designa una categoría general que incluye otras palabras más específicas.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-hiponimo",
+      "language": "es",
+      "word": "Hipónimo",
+      "bridge": "Hipo + niño",
+      "association": "Un hipopótamo sufre un ataque de hipo descomunal y escupe violentamente a un niño diminuto, que sale disparado por los aires y aterriza en medio de una multitud gigantesca de personas de todas las edades. El niño queda rodeado por ellas: es un tipo específico dentro del grupo general de personas.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-hiponimo.webp",
+      "meanings": [
+        {
+          "id": "es-hiponimo-1",
+          "text": "Palabra específica incluida en una categoría más general.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-hirsuto",
+      "language": "es",
+      "word": "Hirsuto",
+      "bridge": "Ir + susto",
+      "association": "Un hombre decide ir a dar un susto a su amigo, pero este lo sorprende con un grito. Del susto, al hombre le crece instantáneamente una melena descomunal y desordenada, tan erizada y rígida que sus mechones perforan el techo.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-hirsuto.webp",
+      "meanings": [
+        {
+          "id": "es-hirsuto-1",
+          "text": "Dicho del pelo: áspero, duro o erizado.",
+          "revision": 2
+        },
+        {
+          "id": "es-hirsuto-2",
+          "text": "Cubierto de pelo duro y erizado, de púas o de espinas.",
+          "revision": 1
+        },
+        {
+          "id": "es-hirsuto-3",
+          "text": "De carácter áspero, huraño o desagradable.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-hisopo",
+      "language": "es",
+      "word": "Hisopo",
+      "bridge": "Y sopa → Mi sopa",
+      "association": "En una iglesia llena de gente, un cura coge una enorme planta aromática, la mete en un plato gigante de sopa que tiene sobre el altar y empieza a rociar a todos los fieles con las gotas que caen de la planta, como si estuviera bendiciéndolos. Mientras los salpica por toda la iglesia, les grita una y otra vez: «¡Mi sopa! ¡Mi sopa!».",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-hisopo.webp",
+      "meanings": [
+        {
+          "id": "es-hisopo-1",
+          "text": "Planta aromática de tallos leñosos y flores azuladas o blanquecinas.",
+          "revision": 2
+        },
+        {
+          "id": "es-hisopo-2",
+          "text": "Utensilio o manojo de ramas utilizado para esparcir agua bendita.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-holonimo",
+      "language": "es",
+      "word": "Holónimo",
+      "bridge": "Holo → holograma, Nimo → mimo",
+      "association": "Un mimo empuja con todas sus fuerzas una enorme pared holográfica de ladrillos, proyectada por un proyector situado en el suelo, pero no consigue moverla. Cuando deja de empujar, la pared desaparece y aparece un gigantesco castillo construido con paredes de esos mismos ladrillos. El mimo intenta empujar el castillo, pero tampoco consigue moverlo.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-holonimo.webp",
+      "meanings": [
+        {
+          "id": "es-holonimo-1",
+          "text": "Palabra que designa un todo respecto de las palabras que nombran sus partes.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-horadar",
+      "language": "es",
+      "word": "Horadar",
+      "bridge": "Hora + dar",
+      "association": "Estás viendo el Big Ben desde el puente y descubres que, en lugar de agujas, tiene un gigantesco berbiquí con tres manivelas que giran a distintas velocidades, perforando el propio reloj. La de las horas apenas ha penetrado, la de los minutos va por la mitad y la de los segundos está a punto de atravesarlo completamente. Al pie de la torre se acumula una montaña de escombros, mientras otros fragmentos siguen cayendo por el aire.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-horadar.webp",
+      "meanings": [
+        {
+          "id": "es-horadar-1",
+          "text": "Perforar o agujerear algo atravesándolo de parte a parte.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-hornacina",
+      "language": "es",
+      "word": "Hornacina",
+      "bridge": "Horno + China",
+      "association": "Un horno escupe a un guerrero de terracota de China, que se desliza de pie a toda velocidad, sin articular las piernas, hasta encajar de golpe en un hueco de la pared. Allí se queda completamente inmóvil, expuesto como una estatua.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-hornacina.webp",
+      "meanings": [
+        {
+          "id": "es-hornacina-1",
+          "text": "Hueco practicado en una pared para colocar una estatua, imagen u objeto decorativo.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-hostigar",
+      "language": "es",
+      "word": "Hostigar",
+      "bridge": "Hostia + garra",
+      "association": "Una hostia gigantesca con una cruz grabada desarrolla unas garras enormes y persigue a un hombre sin descanso, tirándole de la ropa una y otra vez por mucho que intente escapar.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-hostigar.webp",
+      "meanings": [
+        {
+          "id": "es-hostigar-1",
+          "text": "Acosar, perseguir o molestar insistentemente a alguien.",
+          "revision": 1
+        },
+        {
+          "id": "es-hostigar-2",
+          "text": "Azotar con un látigo o una vara para hacer que alguien o algo se mueva.",
+          "revision": 1
+        },
+        {
+          "id": "es-hostigar-3",
+          "text": "Incitar o presionar insistentemente a alguien para que haga algo.",
+          "revision": 1
+        },
+        {
+          "id": "es-hostigar-4",
+          "text": "Atacar o agredir al enemigo.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-idiosincrasia",
+      "language": "es",
+      "word": "Idiosincrasia",
+      "bridge": "Idiota + sin gracia",
+      "association": "Un payaso idiota y sin gracia entra en un velatorio haciendo el pino y acaba cayéndose encima del ataúd. Se pone rojo de vergüenza y se sienta entre los asistentes. Poco a poco, su nariz de payaso, su peluca y su maquillaje desaparecen, su disfraz se transforma en un traje de luto y su expresión se vuelve solemne, hasta que resulta indistinguible del resto de los asistentes.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-idiosincrasia.webp",
+      "meanings": [
+        {
+          "id": "es-idiosincrasia-1",
+          "text": "Conjunto de rasgos, carácter y comportamientos propios que distinguen a una persona o colectividad.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-ignoto",
+      "language": "es",
+      "word": "Ignoto",
+      "bridge": "Ignacio → Nacho + moto",
+      "association": "Visto desde arriba, como en Age of Empires, un nacho gigantesco conduce una moto por un mapa. Se adentra en una zona desconocida, cubierta por una neblina negra, que va desapareciendo a medida que avanza y descubre el terreno.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-ignoto.webp",
+      "meanings": [
+        {
+          "id": "es-ignoto-1",
+          "text": "Desconocido, no descubierto o no explorado.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-impasse",
+      "language": "es",
+      "word": "Impasse",
+      "bridge": "Sin pase",
+      "association": "Un compás gigantesco juega al fútbol en un estadio abarrotado. Con el balón entre sus patas y sus diez compañeros formando un círculo a su alrededor, gira desesperadamente sobre sí mismo, con los ojos desorbitados y sudando a mares, incapaz de decidir a quién pasarle el balón. Todos permanecen esperando, pero el compás sigue sin pase.",
+      "category": "Vocabulario español",
+      "variants": [
+        "Impase",
+        "Impás"
+      ],
+      "image": "images/es-impasse.webp",
+      "meanings": [
+        {
+          "id": "es-impasse-1",
+          "text": "Situación de estancamiento o de difícil o imposible resolución.",
+          "revision": 2
+        },
+        {
+          "id": "es-impasse-2",
+          "text": "Pausa temporal en el desarrollo de un asunto. Compás de espera.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-impeler",
+      "language": "es",
+      "word": "Impeler",
+      "bridge": "Imán + Pelé",
+      "association": "Un imán gigantesco flota detrás de Pelé y, en lugar de atraerlo, lo empuja sin llegar a tocarlo, obligándolo a correr a una velocidad descomunal por el campo de fútbol, sin que pueda detenerse.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-impeler.webp",
+      "meanings": [
+        {
+          "id": "es-impeler-1",
+          "text": "Empujar o impulsar algo o a alguien para producir movimiento.",
+          "revision": 2
+        },
+        {
+          "id": "es-impeler-2",
+          "text": "Incitar o estimular a alguien a actuar.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-imprecar",
+      "language": "es",
+      "word": "Imprecar",
+      "bridge": "Impresora + cara",
+      "association": "Una impresora empieza a imprimir caras gigantes que, nada más salir del papel, cobran vida y gritan furiosamente a quienes tienen delante: «¡Ojalá te parta un rayo!», «¡Ojalá te caiga una maceta en la cabeza!».",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-imprecar.webp",
+      "meanings": [
+        {
+          "id": "es-imprecar-1",
+          "text": "Proferir maldiciones expresando el deseo de que alguien sufra algún mal.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-in-illo-tempore",
+      "language": "es",
+      "word": "In illo tempore",
+      "bridge": "En hilo + temporal",
+      "association": "En medio de una ciudad futurista hay un enorme castillo completamente tejido en hilo rojo. Un temporal huracanado tira de un cabo suelto y lo desteje a toda velocidad hasta hacerlo desaparecer. En el solar que ocupaba aparecen mamuts y cazadores prehistóricos, como si ese lugar hubiera retrocedido miles de años, mientras la ciudad permanece intacta.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-in-illo-tempore.webp",
+      "meanings": [
+        {
+          "id": "es-in-illo-tempore-1",
+          "text": "Expresión latina que significa «en aquel tiempo», generalmente referido a un pasado remoto.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-incolume",
+      "language": "es",
+      "word": "Incólume",
+      "bridge": "En columna",
+      "association": "Un hombre descansa en una tumbona sobre una gigantesca columna. De repente, un terremoto devastador derriba todos los edificios y hace caer la columna con él encima. La tumbona queda completamente destrozada contra el suelo, pero el hombre se levanta tranquilamente de entre los escombros sin un solo rasguño.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-incolume.webp",
+      "meanings": [
+        {
+          "id": "es-incolume-1",
+          "text": "Que permanece sin daño o lesión después de un peligro.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-infausto",
+      "language": "es",
+      "word": "Infausto",
+      "bridge": "Infarto + susto",
+      "association": "Durante una boda, justo cuando los novios se disponen a cortar la tarta, un fantasma gigantesco sale violentamente de su interior. El novio sufre un infarto del susto y cae muerto al suelo. La novia, arrodillada junto a él, llora desconsoladamente en el que iba a ser el día más feliz de su vida.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-infausto.webp",
+      "meanings": [
+        {
+          "id": "es-infausto-1",
+          "text": "Desgraciado, funesto o que anuncia o produce desdichas.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-innumero",
+      "language": "es",
+      "word": "Innúmero",
+      "bridge": "Un número",
+      "association": "Un número escrito con tiza en una pizarra comienza a moverse por su superficie y se divide en cientos de números. Un profesor intenta contarlos señalándolos con el dedo, pero cada número que toca se divide inmediatamente en cientos más. Los números se vuelven cada vez más pequeños y abarrotan toda la pizarra, mientras el profesor se desespera al comprobar que nunca podrá terminar de contarlos.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-innumero.webp",
+      "meanings": [
+        {
+          "id": "es-innumero-1",
+          "text": "Incontable o tan abundante que no puede reducirse a un número determinado.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-inulto",
+      "language": "es",
+      "word": "Inulto",
+      "bridge": "Insulto + Inculto",
+      "association": "Un inculto entra en un juzgado leyendo un libro al revés, insulta al juez y le da una bofetada. El juez, enfurecido, levanta su mazo para condenarlo, pero cada vez que intenta golpear la mesa, el mazo cobra vida, gira violentamente y le golpea en su propia cabeza. El inculto se marcha entre carcajadas, mientras el juez continúa golpeándose desesperadamente.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-inulto.webp",
+      "meanings": [
+        {
+          "id": "es-inulto-1",
+          "text": "No vengado.",
+          "revision": 2
+        },
+        {
+          "id": "es-inulto-2",
+          "text": "No castigado, impune.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-iza",
+      "language": "es",
+      "word": "Iza",
+      "bridge": "Izar",
+      "association": "Una prostituta recibe un fajo de billetes de un cliente frente a un burdel. A continuación, tira de la cuerda de un mástil y comienza a izar el burdel entero como si fuera una bandera. El edificio se arranca del suelo y queda ondeando en lo alto del mástil.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-iza.webp",
+      "meanings": [
+        {
+          "id": "es-iza-1",
+          "text": "Prostituta; voz antigua de germanía.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-liminal",
+      "language": "es",
+      "word": "Liminal",
+      "bridge": "Lima + nalga",
+      "association": "Un hombre con nalgas descomunales sujeta entre ellas una lima verde gigantesca. Intenta atravesar el umbral de una puerta, pero sus nalgas quedan totalmente encajadas contra ambos lados del marco. Se agarra a la madera y patalea desesperadamente sin lograr cruzar.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-liminal.webp",
+      "meanings": [
+        {
+          "id": "es-liminal-1",
+          "text": "Que se encuentra en el umbral o en una fase de transición entre dos estados.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-obsecuente",
+      "language": "es",
+      "word": "Obsecuente",
+      "bridge": "Obsequio + «cuente conmigo»",
+      "association": "Un jefe altivo contempla una enorme caja de regalo roja con un lazo dorado. Al abrirse, sale de ella un hombre que se arrodilla ante él, baja sumisamente la cabeza y, con una mano, le ofrece hasta un bebé como obsequio, dispuesto a obedecer cualquier orden.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-obsecuente.webp",
+      "meanings": [
+        {
+          "id": "es-obsecuente-1",
+          "text": "Excesivamente complaciente o sumiso con alguien.",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "id": "es-rabiza",
+      "language": "es",
+      "word": "Rabiza",
+      "bridge": "Rabia + rabino + zapato",
+      "association": "Un rabino le da dinero a una prostituta. Cuando él ya se aleja, ella intenta robarle también los zapatos. El rabino cae de bruces, se infla de rabia y sus piernas se alargan como las de Elastigirl. Con un pie descalzo la iza por los aires y con el otro le arranca los zapatos de un tirón, fulminándola con una mirada de absoluto desprecio.",
+      "category": "Vocabulario español",
+      "variants": [],
+      "image": "images/es-rabiza.webp",
+      "meanings": [
+        {
+          "id": "es-rabiza-1",
+          "text": "Ramera muy despreciable. Voz de germanía.",
+          "revision": 2
+        },
+        {
+          "id": "es-rabiza-2",
+          "text": "Extremo de la caña de pescar donde se coloca el sedal.",
+          "revision": 1
+        },
+        {
+          "id": "es-rabiza-3",
+          "text": "Cuerda corta y delgada que se ata a un objeto para facilitar su manejo o sujeción.",
+          "revision": 1
+        }
+      ]
+    }
+  ],
+  "retiredEntryIds": []
+}
