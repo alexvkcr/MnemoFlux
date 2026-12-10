@@ -78,3 +78,9 @@ Cada push a `main` ejecuta las pruebas, compila y despliega a GitHub Pages media
 ## Privacidad y limitaciones
 
 El catálogo es público y se comparte entre dispositivos tras cada despliegue. **El historial de aprendizaje no se sincroniza automáticamente entre navegadores**; hay que exportar e importar la copia JSON manualmente. Al cerrar una sesión no se guarda una posición de reanudación, pero sí se conservan los intentos ya realizados.
+
+### Protección del progreso local
+
+Una carga fallida o una versión de progreso desconocida bloquea las escrituras; nunca se inicializa un historial vacío sobre datos existentes. Las escrituras se comparan con el estado leído dentro de la misma transacción de IndexedDB: una pestaña desactualizada no puede reemplazar cambios de otra. Ante un conflicto, exporta el estado pendiente de la pestaña y el guardado antes de recargar. No se fusionan automáticamente.
+
+Ajustes permite exportar la última copia anterior y la copia previa a la última importación o restablecimiento. Las dos se almacenan localmente, de forma atómica con el progreso, sin alterar `mnemoflux` / `progress` / `v1` ni la versión física 1. Se pueden recuperar importando el JSON. Las copias no sustituyen una exportación externa: borrar datos del navegador también las elimina. El restablecimiento borra el historial activo, no la copia local de recuperación. La validación rechaza archivos inválidos o versiones desconocidas sin borrar registros. No se cambia todavía el modelo de aprendizaje ni el catálogo.
