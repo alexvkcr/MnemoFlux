@@ -96,3 +96,7 @@ Cada significado se presenta en su propio recuadro. En el repaso directo se recu
 ### Estadísticas y seguimiento por acepción
 
 Estadísticas distingue resultados tradicionales completos, parciales y fallos, cobertura del catálogo y precisión de reconocimiento y evocación. Los modos asistidos se contabilizan aparte. En Revisar, abre una ficha para consultar cada acepción, su última evaluación, el historial y los requisitos de repaso conjunto. Los intentos históricos sin evidencia individual no se convierten en aciertos o fallos por acepción. El progreso y las estadísticas permanecen locales.
+
+### Validación de la versión 1.1.0
+
+Además de `npm test` y `npm run build`, los workflows ejecutan `npx playwright install --with-deps chromium` y `npm run test:browser` antes de publicar. Los escenarios reproducen la ruta de GitHub Pages y utilizan IndexedDB real con datos aislados; no acceden al historial personal. Consulta [la validación integral](docs/RELEASE_VALIDATION.md).

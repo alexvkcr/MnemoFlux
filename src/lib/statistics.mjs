@@ -35,7 +35,7 @@ export function reviewStatistics(attempts){
 export function entryMeaningStatistics(entry,attempts){
  const relevant=attempts.filter(a=>a.wordId===entry.id);
  // Use the very same traditional evidence as adaptive selection.
- const rows=meaningProgress(entry,relevant.filter(a=>a.direction!=='meaning-to-word'||typeof a.meaningRecall?.wordRecalled==='boolean')).map(row=>({...row,association:counter(),keys:counter()}));
+ const rows=meaningProgress(entry,relevant).map(row=>({...row,association:counter(),keys:counter()}));
  const byId=new Map(rows.map(row=>[row.id,row]));
  let obsoleteTraditional=0,obsoleteAssisted=0;
  for(const a of relevant){

@@ -135,7 +135,7 @@ export function meaningProgress(entry,allAttempts){
  const rows=entry.meanings.map(m=>({id:m.id,revision:m.revision,tested:0,successful:0,failed:0,recognitionTested:0,recognitionSuccessful:0,recallTested:0,recallSuccessful:0,lastTested:null,lastFailed:false}));
  const byId=new Map(rows.map(row=>[row.id,row]));
  for(const a of attempts){
-   if(!a.meaningRecall||(!direct(a)&&a.direction!=='meaning-to-word'))continue;
+   if(!a.meaningRecall||(!direct(a)&&a.direction!=='meaning-to-word')||(a.direction==='meaning-to-word'&&typeof a.meaningRecall.wordRecalled!=='boolean'))continue;
    for(const tested of a.meaningRecall.tested){
      const row=byId.get(tested.id);if(!row||row.revision!==tested.revision)continue;
      const inverse=a.direction==='meaning-to-word';

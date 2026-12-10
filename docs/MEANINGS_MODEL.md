@@ -1,4 +1,4 @@
-# Refactor de acepciones — fases 2–7
+# Refactor de acepciones — fases 2–8
 
 ## Versiones y transición
 
@@ -17,11 +17,11 @@
 
 ## Seguridad y reversión
 
-Antes de actualizar, exportar el progreso desde Ajustes y cerrar las demás pestañas. Las copias locales no sustituyen una copia externa. El código de fase 1 puede exportar un registro v2 en modo de error pero no interpretarlo; **no** revertir a un lector antiguo para continuar practicando sobre v2. Para revertir con progreso reciente, mantener el lector compatible o recuperar mediante exportación/importación; no restaurar ciegamente la copia de migración, pues excluiría repasos posteriores. Las pruebas utilizan un doble transaccional de IndexedDB; aún queda verificar la migración en navegadores reales.
+Antes de actualizar, exportar el progreso desde Ajustes y cerrar las demás pestañas. Las copias locales no sustituyen una copia externa. El código de fase 1 puede exportar un registro v2 en modo de error pero no interpretarlo; **no** revertir a un lector antiguo para continuar practicando sobre v2. Para revertir con progreso reciente, mantener el lector compatible o recuperar mediante exportación/importación; no restaurar ciegamente la copia de migración, pues excluiría repasos posteriores. La fase 8 añade pruebas en Chromium real, de escritorio y con viewport móvil, usando una base IndexedDB aislada con datos ficticios. El historial privado del propietario no forma parte de estas pruebas.
 
 ## Pendiente
 
-La fase 3 ha adaptado el procesador de issues y documentado su esquema 2. La fase 5 ha integrado las decisiones editoriales aprobadas por el propietario; los dos catálogos publicados usan el formato nativo v1. Véase [la revisión del catálogo](CATALOG_REVIEW.md). La fase 4 activa los recuadros individuales, el repaso inverso de una sola acepción y el selector de recuerdo parcial. No introduce nuevos significados. La fase 6 completa el algoritmo adaptativo. La fase 7 completa el seguimiento por acepción y queda la validación integral (fase 8).
+La fase 3 ha adaptado el procesador de issues y documentado su esquema 2. La fase 5 ha integrado las decisiones editoriales aprobadas por el propietario; los dos catálogos publicados usan el formato nativo v1. Véase [la revisión del catálogo](CATALOG_REVIEW.md). La fase 4 activa los recuadros individuales, el repaso inverso de una sola acepción y el selector de recuerdo parcial. No introduce nuevos significados. La fase 6 completa el algoritmo adaptativo. La fase 7 completa el seguimiento por acepción. La fase 8 incorpora la validación integral y la publicación de la aplicación 1.1.0; véase [RELEASE_VALIDATION.md](RELEASE_VALIDATION.md).
 
 ## Interfaz de fase 4
 

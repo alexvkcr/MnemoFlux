@@ -133,3 +133,10 @@ test('failed and due ordering uses current catalog state',()=>{
  const d=[...discovered(a),...discovered(b)];
  assert.equal(orderEntries([a,b],'failed',[reverse(a,0,'a1'),reverse(b,0,'b1','miss')],d,t)[0].id,'b');
 });
+
+test('un resultado inverso antiguo sin reconocimiento explícito no altera prioridad ni evidencia',()=>{
+ const e=entry(),a=reverse(e,0,'a');
+ delete a.meaningRecall.wordRecalled;
+ assert.equal(meaningProgress(e,[a]).every(m=>m.tested===0),true);
+ assert.equal(chooseMeaningForReview(e,[a],()=>0),'a');
+});
